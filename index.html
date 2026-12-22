@@ -121,13 +121,77 @@ function cariKata() {
     ).join("") : "Kata tidak ditemukan.";
 }
 
+
+function tukarBahasa() {
+  const asal = document.getElementById("bahasaAsal");
+  const tujuan = document.getElementById("bahasaTujuan");
+
+  const sementara = asal.value;
+  asal.value = tujuan.value;
+  tujuan.value = sementara;
+}
+
 function terjemahkan() {
-  const kata = document.getElementById("teks").value.trim().toLowerCase();
-  const bahasa = document.getElementById("bahasa").value;
-  const cocok = data.filter(x =>
-    x.bahasa === bahasa &&
-    (x.indonesia || "").toLowerCase() === kata
-  );
+  const asal = document.getElementById("bahasaAsal").value;
+  const tujuan = document.getElementById("bahasaTujuan").value;
+  const teks = document.getElementById("teks").value.trim();
+  const hasil = document.getElementById("terjemahan");
+
+  if (!teks) {
+    hasil.textContent = "Masukkan kata terlebih dahulu.";
+    return;
+  }
+
+  if (asal === tujuan) {
+    hasil.textContent = "Pilih bahasa yang berbeda.";
+    return;
+  }
+
+  const daftarKata = teks.split(/\s+/);
+
+  const hasilKata = daftarKata.map(kata => {
+    const bersih = kata.toLowerCase().replace(/[.,!?;:]/g, "");
+
+    let cocok = null;
+
+    if (asal === "Indonesia") {
+      cocok = data.find(x =>
+        x.bahasa === tujuan &&
+        x.indonesia.toLowerCase() === bersih
+      );
+
+      return cocok ? cocok.batak : kata;
+    }
+
+    if (tujuan === "Indonesia") {
+      cocok = data.find(x =>
+        x.bahasa === asal &&
+        x.batak.toLowerCase() === bersih
+      );
+
+      return cocok ? cocok.indonesia : kata;
+    }
+
+    const kataIndonesia = data.find(x =>
+      x.bahasa === asal &&
+      x.batak.toLowerCase() === bersih
+    );
+
+    if (!kataIndonesia) return kata;
+
+    const kataBatak = data.find(x =>
+      x.bahasa === tujuan &&
+      x.indonesia.toLowerCase() ===
+      kataIndonesia.indonesia.toLowerCase()
+    );
+
+    return kataBatak ? kataBatak.batak : kata;
+  });
+
+  hasil.textContent = hasilKata.join(" ");
+}
+
+  
   document.getElementById("terjemahan").textContent =
     cocok.length ? cocok.map(x => x.batak).join(", ") :
     "Terjemahan belum tersedia dalam kamus.";

@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": 1,
+    "indonesia": "Saya",
+    "batak": "Au",
+    "bahasa": "Toba"
+  },
+  {
+    "id": 2,
+    "indonesia": "Kamu",
+    "batak": "Ho",
+    "bahasa": "Toba"
+  },
+  {
+    "id": 3,
+    "indonesia": "Makan",
+    "batak": "Mangan",
+    "bahasa": "Toba"
+  },
+  {
+    "id": 4,
+    "indonesia": "Air",
+    "batak": "Aek",
+    "bahasa": "Toba"
+  },
+  {
+    "id": 5,
+    "indonesia": "Rumah",
+    "batak": "Jabu",
+    "bahasa": "Toba"
+  },
+  {
+    "id": 6,
+    "indonesia": "Terima kasih",
+    "batak": "Mauliate",
+    "bahasa": "Toba"
+  },
+  {
+    "id": 7,
+    "indonesia": "Saya",
+    "batak": "Ahu",
+    "bahasa": "Simalungun"
+  },
+  {
+    "id": 8,
+    "indonesia": "Saya",
+    "batak": "Ahu",
+    "bahasa": "Mandailing"
+  },
+  {
+    "id": 9,
+    "indonesia": "Air",
+    "batak": "Lau",
+    "bahasa": "Karo"
+  },
+  {
+    "id": 10,
+    "indonesia": "Makan",
+    "batak": "Emban",
+    "bahasa": "Karo"
+  }
+]

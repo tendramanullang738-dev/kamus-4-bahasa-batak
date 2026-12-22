@@ -1,0 +1,140 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f5;
+  color: #26332f;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #246b62, #164c45);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0 14px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+button {
+  border: none;
+  background: #246b62;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav button {
+  flex: 1;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  margin-bottom: 18px;
+}
+
+section h2 {
+  color: #246b62;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #d5dfdb;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #246b62;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#hasil p {
+  padding: 12px 5px;
+  border-bottom: 1px solid #edf0ee;
+}
+
+#hasil small {
+  display: block;
+  color: #78847f;
+  font-size: 12px;
+}
+
+#terjemahan {
+  margin-top: 15px;
+  padding: 12px;
+  background: #edf6f3;
+  border-radius: 8px;
+  color: #164c45;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #78847f;
+  font-size: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 19px;
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  nav button {
+    padding: 11px 5px;
+    font-size: 12px;
+  }
+}

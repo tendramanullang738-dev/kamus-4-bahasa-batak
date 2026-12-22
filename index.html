@@ -29,18 +29,37 @@
       <div id="hasil">Memuat kamus...</div>
     </section>
 
-    <section id="terjemah" hidden>
-      <h2>Penerjemah</h2>
-      <select id="bahasa">
-        <option value="Toba">Batak Toba</option>
-        <option value="Simalungun">Batak Simalungun</option>
-        <option value="Karo">Batak Karo</option>
-        <option value="Mandailing">Batak Mandailing</option>
-      </select>
-      <textarea id="teks" placeholder="Masukkan kata atau kalimat..."></textarea>
-      <button onclick="terjemahkan()">Terjemahkan</button>
-      <div id="terjemahan"></div>
-    </section>
+    
+<section id="terjemah" hidden>
+  <h2>Penerjemah 4 Bahasa Batak</h2>
+
+  <label>Dari Bahasa</label>
+  <select id="bahasaAsal">
+    <option value="Indonesia">Indonesia</option>
+    <option value="Toba">Batak Toba</option>
+    <option value="Simalungun">Batak Simalungun</option>
+    <option value="Karo">Batak Karo</option>
+    <option value="Mandailing">Batak Mandailing</option>
+  </select>
+
+  <button type="button" onclick="tukarBahasa()">⇅ Tukar Bahasa</button>
+
+  <label>Ke Bahasa</label>
+  <select id="bahasaTujuan">
+    <option value="Toba">Batak Toba</option>
+    <option value="Indonesia">Indonesia</option>
+    <option value="Simalungun">Batak Simalungun</option>
+    <option value="Karo">Batak Karo</option>
+    <option value="Mandailing">Batak Mandailing</option>
+  </select>
+
+  <textarea id="teks" placeholder="Masukkan kata atau kalimat..."></textarea>
+
+  <button type="button" onclick="terjemahkan()">Terjemahkan</button>
+
+  <div id="terjemahan"></div>
+</section>
+
 
     <section id="admin" hidden>
       <h2>Tambah Kosakata</h2>

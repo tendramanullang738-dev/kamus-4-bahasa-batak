@@ -179,6 +179,12 @@ footer{text-align:center;padding:25px;color:#75837d;font-size:12px}
 <button class="secondary" onclick="adminLogout()">Logout</button>
 </div>
 <div id="adminMessage" class="notice hidden"></div>
+<hr style="border:0;border-top:1px solid #edf0ee;margin:22px 0">
+<h2>📥 Pemeriksaan Usulan</h2>
+<p class="muted">Periksa kosakata yang dikirim pengguna. Setujui untuk memasukkannya ke kamus utama atau tolak usulan.</p>
+<div class="actions"><button class="secondary" onclick="loadSuggestions()">Muat Ulang Usulan</button></div>
+<div id="suggestionAdminList" class="muted" style="margin-top:12px">Memuat usulan...</div>
+<div id="suggestionAdminMessage" class="notice hidden"></div>
 </div>
 </section>
 
@@ -338,6 +344,7 @@ user_id:result.user.id
 
 document.getElementById("adminPassword").value="";
 updateAdminView();
+await loadSuggestions();
 showMessage("adminMessage","Login berhasil. Silakan tambah kosakata.");
 }catch(error){
 showMessage("loginMessage","Login gagal: "+error.message);
@@ -351,6 +358,91 @@ function updateAdminView(){
 const loggedIn=!!adminSession&&adminSession.user_id===ADMIN_UID;
 document.getElementById("loginPanel").classList.toggle("hidden",loggedIn);
 document.getElementById("adminPanel").classList.toggle("hidden",!loggedIn);
+if(loggedIn)loadSuggestions();
+}
+
+async function loadSuggestions(){
+const list=document.getElementById("suggestionAdminList");
+if(!list||!adminSession)return;
+list.textContent="Memuat usulan...";
+try{
+const token=await getAdminToken();
+if(!token)throw new Error("Sesi Admin berakhir. Silakan login kembali.");
+const rows=await api("/rest/v1/usulan_kamus?select=id,indonesia,toba,simalungun,karo,mandailing,kategori,catatan,status,created_at&status=eq.Menunggu&order=created_at.asc",{
+headers:{"Authorization":"Bearer "+token}
+});
+if(!Array.isArray(rows)||rows.length===0){
+list.innerHTML="<p class='muted'>Belum ada usulan yang menunggu pemeriksaan.</p>";
+return;
+}
+list.innerHTML=rows.map(row=>`
+<div class="word">
+<strong>${escapeHTML(row.indonesia||"-")}</strong>
+<small>
+Toba: ${escapeHTML(row.toba||"-")}<br>
+Simalungun: ${escapeHTML(row.simalungun||"-")}<br>
+Karo: ${escapeHTML(row.karo||"-")}<br>
+Mandailing: ${escapeHTML(row.mandailing||"-")}<br>
+Kategori: ${escapeHTML(row.kategori||"Umum")}<br>
+Catatan: ${escapeHTML(row.catatan||"-")}<br>
+Status: ${escapeHTML(row.status)}
+</small>
+<div class="actions">
+<button onclick="approveSuggestion(${Number(row.id)})">Setujui</button>
+<button style="background:#b42318" onclick="rejectSuggestion(${Number(row.id)})">Tolak</button>
+</div>
+</div>`).join("");
+}catch(error){
+list.textContent="Gagal memuat usulan: "+error.message;
+}
+}
+
+async function approveSuggestion(id){
+const token=await getAdminToken();
+if(!token){showMessage("suggestionAdminMessage","Sesi Admin berakhir. Login kembali.");return;}
+try{
+const rows=await api("/rest/v1/usulan_kamus?select=id,indonesia,toba,simalungun,karo,mandailing,kategori&id=eq."+encodeURIComponent(id)+"&status=eq.Menunggu",{
+headers:{"Authorization":"Bearer "+token}
+});
+const row=rows&&rows[0];
+if(!row)throw new Error("Usulan tidak ditemukan atau sudah diproses.");
+const data={
+indonesia:row.indonesia,toba:row.toba||"",simalungun:row.simalungun||"",
+karo:row.karo||"",mandailing:row.mandailing||"",kategori:row.kategori||"Umum"
+};
+await api("/rest/v1/"+TABLE,{
+method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"Prefer":"return=minimal"},
+body:JSON.stringify(data)
+});
+await api("/rest/v1/usulan_kamus?id=eq."+encodeURIComponent(id),{
+method:"PATCH",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"Prefer":"return=minimal"},
+body:JSON.stringify({status:"Disetujui"})
+});
+showMessage("suggestionAdminMessage","Usulan disetujui dan dimasukkan ke kamus utama.");
+await loadSuggestions();
+await loadWords();
+}catch(error){
+showMessage("suggestionAdminMessage","Gagal menyetujui: "+error.message);
+}
+}
+
+async function rejectSuggestion(id){
+if(!confirm("Tolak usulan kosakata ini?"))return;
+try{
+const token=await getAdminToken();
+if(!token)throw new Error("Sesi Admin berakhir. Login kembali.");
+await api("/rest/v1/usulan_kamus?id=eq."+encodeURIComponent(id),{
+method:"PATCH",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"Prefer":"return=minimal"},
+body:JSON.stringify({status:"Ditolak"})
+});
+showMessage("suggestionAdminMessage","Usulan berhasil ditolak.");
+await loadSuggestions();
+}catch(error){
+showMessage("suggestionAdminMessage","Gagal menolak usulan: "+error.message);
+}
 }
 
 async function adminLogout(){

@@ -4,18 +4,26 @@
   "short_name": "Kamus Batak",
   "description": "Kamus Indonesia, Batak Toba, Simalungun, Karo, dan Mandailing.",
   "lang": "id",
+  "dir": "ltr",
   "start_url": "/kamus-4-bahasa-batak/",
   "scope": "/kamus-4-bahasa-batak/",
   "display": "standalone",
+  "display_override": ["standalone"],
   "orientation": "portrait",
   "background_color": "#f3f6f5",
   "theme_color": "#176b57",
   "icons": [
     {
-      "src": "/kamus-4-bahasa-batak/icon.svg",
-      "sizes": "any",
+      "src": "/kamus-4-bahasa-batak/icon-any.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/kamus-4-bahasa-batak/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

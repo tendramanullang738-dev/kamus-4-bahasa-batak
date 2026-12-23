@@ -477,6 +477,7 @@ return `
 <button class="secondary" onclick="toggleFavorite(${Number(word.id)})">
 ${favorite?"★ Hapus Favorit":"☆ Tambah Favorit"}
 </button>
+${adminSession?'<button onclick="editWord('+Number(word.id)+')">Edit</button><button style="background:#b42318" onclick="deleteWord('+Number(word.id)+')">Hapus</button>':''}
 </div>
 </div>`;
 }).join("");
@@ -504,6 +505,51 @@ Mandailing: ${escapeHTML(word.mandailing||"-")}
 <button class="secondary" onclick="toggleFavorite(${Number(word.id)})">Hapus Favorit</button>
 </div>
 `).join("");
+}
+
+async function editWord(id){
+const word=words.find(w=>Number(w.id)===Number(id));
+if(!word)return;
+const fields=["indonesia","toba","simalungun","karo","mandailing"];
+const labels=["Indonesia","Batak Toba","Batak Simalungun","Batak Karo","Batak Mandailing"];
+const updated={};
+for(let i=0;i<fields.length;i++){
+const value=prompt("Edit "+labels[i]+":",word[fields[i]]||"");
+if(value===null)return;
+updated[fields[i]]=value.trim();
+}
+if(Object.values(updated).some(v=>!v)){
+alert("Semua kolom wajib diisi. Data belum diubah.");
+return;
+}
+try{
+const token=await getAdminToken();
+if(!token)throw new Error("Sesi Admin berakhir. Silakan login kembali.");
+await api("/rest/v1/"+TABLE+"?id=eq."+encodeURIComponent(id),{
+method:"PATCH",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,"Prefer":"return=minimal"},
+body:JSON.stringify(updated)
+});
+alert("Kosakata berhasil diperbarui.");
+await loadWords();
+}catch(error){alert("Gagal mengedit: "+error.message);}
+}
+
+async function deleteWord(id){
+const word=words.find(w=>Number(w.id)===Number(id));
+if(!word)return;
+if(!confirm('Yakin ingin menghapus kosakata "'+word.indonesia+'"?'))return;
+try{
+const token=await getAdminToken();
+if(!token)throw new Error("Sesi Admin berakhir. Silakan login kembali.");
+await api("/rest/v1/"+TABLE+"?id=eq."+encodeURIComponent(id),{
+method:"DELETE",
+headers:{"Authorization":"Bearer "+token,"Prefer":"return=minimal"}
+});
+saveFavorites(getFavorites().filter(x=>Number(x)!==Number(id)));
+alert("Kosakata berhasil dihapus.");
+await loadWords();
+}catch(error){alert("Gagal menghapus: "+error.message);}
 }
 
 function translateWord(){

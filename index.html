@@ -66,6 +66,10 @@ footer{text-align:center;padding:25px;color:#75837d;font-size:12px}
 <option value="karo">Batak Karo</option>
 <option value="mandailing">Batak Mandailing</option>
 </select>
+<label>Filter kategori</label>
+<select id="categoryFilter" onchange="renderWords()">
+<option value="all">Semua kategori</option><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option>
+</select>
 </div>
 <div class="card">
 <h2>Daftar Kosakata</h2>
@@ -143,6 +147,8 @@ footer{text-align:center;padding:25px;color:#75837d;font-size:12px}
 
 <label>Batak Mandailing</label>
 <input id="newMandailing" placeholder="Terjemahan Mandailing">
+<label>Kategori</label>
+<select id="newKategori"><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option></select>
 
 <div class="actions">
 <button id="saveButton" onclick="addWord()">Simpan Kosakata</button>
@@ -168,7 +174,7 @@ const TABLE = "kamus";
 const SESSION_KEY = "kamus_admin_session";
 
 const columns = [
-"id","indonesia","toba","simalungun","karo","mandailing"
+"id","indonesia","toba","simalungun","karo","mandailing","kategori"
 ];
 
 const languageNames = {
@@ -349,7 +355,8 @@ indonesia:document.getElementById("newIndonesia").value.trim(),
 toba:document.getElementById("newToba").value.trim(),
 simalungun:document.getElementById("newSimalungun").value.trim(),
 karo:document.getElementById("newKaro").value.trim(),
-mandailing:document.getElementById("newMandailing").value.trim()
+mandailing:document.getElementById("newMandailing").value.trim(),
+kategori:document.getElementById("newKategori").value
 };
 
 if(Object.values(data).some(value=>!value)){
@@ -450,10 +457,13 @@ function renderWords(){
 const list=document.getElementById("wordList");
 const search=document.getElementById("search").value.toLowerCase().trim();
 const lang=document.getElementById("displayLang").value;
+const category=document.getElementById("categoryFilter").value;
 
 const filtered=words.filter(word=>{
 const text=columns.slice(1).map(k=>word[k]||"").join(" ").toLowerCase();
-return text.includes(search);
+const matchesText=text.includes(search);
+const matchesCategory=category==="all"||(word.kategori||"Umum")===category;
+return matchesText&&matchesCategory;
 });
 
 if(filtered.length===0){
@@ -472,7 +482,7 @@ const translations=langs.map(key=>
 return `
 <div class="word">
 <strong>${escapeHTML(word.indonesia||"-")}</strong>
-<small>${translations}</small>
+<small>Kategori: ${escapeHTML(word.kategori||"Umum")}${translations}</small>
 <div class="actions">
 <button class="secondary" onclick="toggleFavorite(${Number(word.id)})">
 ${favorite?"★ Hapus Favorit":"☆ Tambah Favorit"}
@@ -497,6 +507,7 @@ list.innerHTML=favorites.map(word=>`
 <div class="word">
 <strong>${escapeHTML(word.indonesia||"-")}</strong>
 <small>
+Kategori: ${escapeHTML(word.kategori||"Umum")}<br>
 Toba: ${escapeHTML(word.toba||"-")}<br>
 Simalungun: ${escapeHTML(word.simalungun||"-")}<br>
 Karo: ${escapeHTML(word.karo||"-")}<br>
@@ -518,6 +529,9 @@ const value=prompt("Edit "+labels[i]+":",word[fields[i]]||"");
 if(value===null)return;
 updated[fields[i]]=value.trim();
 }
+const kategori=prompt("Edit kategori (Keluarga, Makanan dan Minuman, Anggota Tubuh, Hewan, Alam, Aktivitas Sehari-hari, Sapaan dan Percakapan, Umum):",word.kategori||"Umum");
+if(kategori===null)return;
+updated.kategori=kategori.trim();
 if(Object.values(updated).some(v=>!v)){
 alert("Semua kolom wajib diisi. Data belum diubah.");
 return;

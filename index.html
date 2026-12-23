@@ -4,681 +4,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#246b62">
-<meta name="description" content="Kamus 4 Bahasa Batak: Toba, Simalungun, Karo dan Mandailing.">
+<meta name="theme-color" content="#176b57">
 <title>Kamus 4 Bahasa Batak</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6f5;color:#263330}
-header{background:#246b62;color:white;text-align:center;padding:28px 15px}
-header h1{font-size:23px;margin:5px}
-header p{font-size:13px}
-main{max-width:850px;margin:20px auto;padding:0 15px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:18px}
-button{border:0;border-radius:9px;background:#246b62;color:white;padding:12px 10px;cursor:pointer;font-size:14px}
-button.secondary{background:#647873}
-button.danger{background:#a94343}
-button:disabled{opacity:.5;cursor:not-allowed}
-section{background:white;padding:20px;border-radius:14px;margin-bottom:15px;box-shadow:0 3px 12px #0000000b}
-section[hidden]{display:none}
-h2{font-size:19px;color:#246b62;margin-top:0}
-label{display:block;margin:13px 0 6px;font-size:14px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #b9c9c5;border-radius:8px;font-size:15px;background:white;color:#263330}
-textarea{min-height:100px;resize:vertical}
-button.full{width:100%;margin-top:12px}
-.kata{padding:12px 5px;border-bottom:1px solid #e6ecea;line-height:1.7}
-.kata small{color:#71817c}
-.hasil-terjemahan{margin-top:15px;padding:15px;border-radius:9px;background:#eaf4f1;min-height:45px;line-height:1.7;overflow-wrap:anywhere}
-.keterangan{font-size:13px;color:#667570}
-.baris{display:flex;gap:8px;margin-top:10px}
-.baris button{flex:1}
-footer{text-align:center;color:#89938f;padding:25px;font-size:12px}
-@media(max-width:480px){nav{grid-template-columns:repeat(2,1fr)}section{padding:16px}}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f5;color:#20312c}
+header{background:#176b57;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;font-size:13px}
+.container{max-width:850px;margin:20px auto;padding:0 14px}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+.status{font-size:13px;padding:11px;border-radius:9px;background:#edf5f1;margin-bottom:15px}
+h2{font-size:18px;margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #d6dfdb;border-radius:9px;font-size:15px;background:white}
+button{border:0;border-radius:9px;padding:12px 15px;background:#176b57;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button.secondary{background:#e8f1ed;color:#176b57}
+button:disabled{opacity:.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.result{background:#edf6f1;padding:15px;border-radius:10px;margin-top:14px;min-height:55px}
+.result strong{font-size:21px;color:#176b57}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{flex:1;min-width:100px}
+.tabs button.active{background:#123f34}
+.word{padding:13px 0;border-bottom:1px solid #edf0ee}
+.word:last-child{border:0}
+.word strong{font-size:16px}
+.word small{display:block;color:#697b74;margin-top:5px;line-height:1.7}
+.muted{color:#718078;font-size:13px}
+footer{text-align:center;padding:25px;color:#75837d;font-size:12px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>📖 Kamus 4 Bahasa Batak</h1>
-<p>Toba • Simalungun • Karo • Mandailing</p>
+<p>Indonesia • Toba • Simalungun • Karo • Mandailing</p>
 </header>
 
-<main>
+<main class="container">
 
-<nav>
-<button onclick="showTab('kamus')">Kamus</button>
-<button onclick="showTab('terjemah')">Penerjemah</button>
-<button onclick="showTab('favorit')">Favorit</button>
-<button onclick="showTab('admin')">Admin</button>
-</nav>
+<div class="status" id="status">
+⏳ Menghubungkan database, memuat kamus...
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('kamus',this)">Kamus</button>
+<button class="secondary" onclick="showTab('terjemah',this)">Penerjemah</button>
+<button class="secondary" onclick="showTab('favorit',this)">Favorit</button>
+</div>
 
 <section id="kamus">
-<h2>Cari Kosakata</h2>
-<input id="cari" type="search" placeholder="Ketik kata Indonesia atau Batak..." oninput="cariKata()">
-<p id="status" class="keterangan">Menghubungkan database...</p>
-<div id="hasil">Memuat kamus...</div>
+<div class="card">
+<h2>🔎 Cari Kosakata</h2>
+<input id="search" type="search" placeholder="Ketik kata yang dicari..." oninput="renderWords()">
+
+<label>Bahasa yang ditampilkan</label>
+<select id="displayLang" onchange="renderWords()">
+<option value="all">Semua bahasa</option>
+<option value="toba">Batak Toba</option>
+<option value="simalungun">Batak Simalungun</option>
+<option value="karo">Batak Karo</option>
+<option value="mandailing">Batak Mandailing</option>
+</select>
+</div>
+
+<div class="card">
+<h2>Daftar Kosakata</h2>
+<div id="wordList" class="muted">Memuat kosakata...</div>
+</div>
 </section>
 
-<section id="terjemah" hidden>
-<h2>Penerjemah 4 Bahasa Batak</h2>
+<section id="terjemah" class="hidden">
+<div class="card">
+<h2>🌐 Penerjemah</h2>
 
-<label>Bahasa asal</label>
-<select id="bahasaAsal">
-<option value="Indonesia">Indonesia</option>
-<option value="Toba">Batak Toba</option>
-<option value="Simalungun">Batak Simalungun</option>
-<option value="Karo">Batak Karo</option>
-<option value="Mandailing">Batak Mandailing</option>
+<label>Dari bahasa</label>
+<select id="from">
+<option value="indonesia">Indonesia</option>
+<option value="toba">Batak Toba</option>
+<option value="simalungun">Batak Simalungun</option>
+<option value="karo">Batak Karo</option>
+<option value="mandailing">Batak Mandailing</option>
 </select>
 
-<button class="full secondary" onclick="tukarBahasa()">⇅ Tukar Bahasa</button>
+<div class="actions">
+<button class="secondary" onclick="swapLang()">⇅ Tukar Bahasa</button>
+</div>
 
-<label>Bahasa tujuan</label>
-<select id="bahasaTujuan">
-<option value="Toba">Batak Toba</option>
-<option value="Indonesia">Indonesia</option>
-<option value="Simalungun">Batak Simalungun</option>
-<option value="Karo">Batak Karo</option>
-<option value="Mandailing">Batak Mandailing</option>
+<label>Ke bahasa</label>
+<select id="to">
+<option value="toba">Batak Toba</option>
+<option value="indonesia">Indonesia</option>
+<option value="simalungun">Batak Simalungun</option>
+<option value="karo">Batak Karo</option>
+<option value="mandailing">Batak Mandailing</option>
 </select>
 
-<label>Masukkan kata atau kalimat</label>
-<textarea id="teks" placeholder="Contoh: Saya makan"></textarea>
+<label>Masukkan kata</label>
+<input id="translateInput" placeholder="Ketik kata yang ingin diterjemahkan">
 
-<button class="full" onclick="terjemahkan()">Terjemahkan</button>
+<div class="actions">
+<button onclick="translateWord()">Terjemahkan</button>
+</div>
 
-<div id="terjemahan" class="hasil-terjemahan">
+<div class="result" id="translationResult">
 Hasil terjemahan akan muncul di sini.
 </div>
-
-<div class="baris">
-<button class="secondary" onclick="suaraMasuk()">🎤 Bicara</button>
-<button class="secondary" onclick="suaraKeluar()">🔊 Dengarkan</button>
 </div>
 </section>
 
-<section id="favorit" hidden>
-<h2>Kosakata Favorit</h2>
-<div id="daftarFavorit">Belum ada kata favorit.</div>
-</section>
-
-<section id="admin" hidden>
-<h2>Tambah Kosakata</h2>
-<p class="keterangan">Tambahkan kosakata baru ke database.</p>
-
-<label>PIN Admin</label>
-<input id="pin" type="password" placeholder="Masukkan PIN">
-
-<label>Bahasa Indonesia</label>
-<input id="indonesia" placeholder="Contoh: Saya">
-
-<label>Bahasa Batak</label>
-<input id="batak" placeholder="Contoh: Au">
-
-<label>Jenis Bahasa Batak</label>
-<select id="jenis">
-<option value="Toba">Batak Toba</option>
-<option value="Simalungun">Batak Simalungun</option>
-<option value="Karo">Batak Karo</option>
-<option value="Mandailing">Batak Mandailing</option>
-</select>
-
-<button class="full" id="tombolSimpan" onclick="tambahKata()">Simpan Kosakata</button>
-<p id="pesan" class="keterangan"></p>
-
-<button class="full secondary" onclick="eksporData()">Ekspor Database JSON</button>
+<section id="favorit" class="hidden">
+<div class="card">
+<h2>⭐ Kosakata Favorit</h2>
+<div id="favoriteList" class="muted">Belum ada favorit.</div>
+</div>
 </section>
 
 </main>
 
-<footer>© 2026 Kamus 4 Bahasa Batak</footer>
+<footer>
+Kamus 4 Bahasa Batak<br>
+Belajar dan melestarikan bahasa daerah.
+</footer>
 
 <script>
-"use strict";
-
-/* ==================================
-   KONFIGURASI SUPABASE
-================================== */
-
 const SUPABASE_URL = "https://jkuiztymrvuvlmipleeq.supabase.co";
-const const SUPABASE_KEY = "sb_publishable_HbqkcE5nnECl090rOgrLDg_wzOaaNNx";
-const NAMA_TABEL = "kamus";
+const SUPABASE_KEY = "sb_publishable_HbqkcE5nnECl090rOgrLDg_wzOaaNNx";
+const TABLE = "kamus";
 
-/* ==================================
-   VARIABEL APLIKASI
-================================== */
+const columns = [
+"id","indonesia","toba","simalungun","karo","mandailing"
+];
 
-let data = [];
-let databaseSiap = false;
+let words = [];
 
-const KEY_FAVORIT = "kamus_batak_favorit";
+const languageNames = {
+indonesia:"Indonesia",
+toba:"Batak Toba",
+simalungun:"Batak Simalungun",
+karo:"Batak Karo",
+mandailing:"Batak Mandailing"
+};
 
-function normalisasi(teks){
-  return String(teks || "").toLocaleLowerCase("id-ID").trim();
+function setStatus(message,color){
+const el=document.getElementById("status");
+el.textContent=message;
+el.style.background=color==="error"?"#ffe9e9":
+color==="success"?"#e5f6e9":"#edf5f1";
 }
 
-function aman(teks){
-  return String(teks ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+async function loadWords(){
+setStatus("⏳ Menghubungkan database, memuat kamus...");
+try{
+const url=SUPABASE_URL+"/rest/v1/"+TABLE+
+"?select="+columns.join(",")+
+"&order=indonesia.asc";
+
+const response=await fetch(url,{
+method:"GET",
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+SUPABASE_KEY
+}
+});
+
+if(!response.ok){
+const errorText=await response.text();
+throw new Error("HTTP "+response.status+": "+errorText);
 }
 
-function headersSupabase(){
-  return {
-    "apikey":SUPABASE_KEY,
-    "Authorization":"Bearer "+SUPABASE_KEY,
-    "Content-Type":"application/json"
-  };
+words=await response.json();
+
+if(!Array.isArray(words)){
+throw new Error("Format data database tidak sesuai.");
 }
 
-/* ==================================
-   MEMUAT DATABASE
-================================== */
+setStatus("✓ Database berhasil dimuat: "+words.length+" kosakata","success");
+renderWords();
+renderFavorites();
 
-async function muatKamus(){
-
-  const status=document.getElementById("status");
-  const hasil=document.getElementById("hasil");
-
-  try{
-
-    status.textContent="Menghubungkan ke Supabase...";
-
-    const url=SUPABASE_URL+
-      "/rest/v1/"+NAMA_TABEL+
-      "?select=indonesia,batak,bahasa&order=indonesia.asc";
-
-    const response=await fetch(url,{
-      method:"GET",
-      headers:headersSupabase(),
-      cache:"no-store"
-    });
-
-    if(!response.ok){
-      throw new Error("HTTP "+response.status+": "+await response.text());
-    }
-
-    const json=await response.json();
-
-    if(!Array.isArray(json)){
-      throw new Error("Format database tidak valid.");
-    }
-
-    data=json.filter(x=>
-      x &&
-      typeof x.indonesia==="string" &&
-      typeof x.batak==="string" &&
-      typeof x.bahasa==="string"
-    );
-
-    databaseSiap=true;
-
-    status.textContent=
-      "Database berhasil dimuat: "+data.length+" kosakata.";
-
-    cariKata();
-
-  }catch(error){
-
-    databaseSiap=false;
-
-    status.textContent="Gagal menghubungkan database.";
-
-    hasil.textContent=
-      "Kesalahan: "+error.message+
-      " | Periksa URL, API Key, nama tabel, kolom dan izin Supabase.";
-
-    console.error("Supabase:",error);
-  }
+}catch(error){
+console.error(error);
+setStatus("✕ Gagal memuat database: "+error.message,"error");
+document.getElementById("wordList").innerHTML=
+"Database belum dapat dimuat. Periksa izin akses Supabase dan nama kolom tabel.";
+}
 }
 
-/* ==================================
-   NAVIGASI
-================================== */
+function showTab(tab,button){
+document.getElementById("kamus").classList.add("hidden");
+document.getElementById("terjemah").classList.add("hidden");
+document.getElementById("favorit").classList.add("hidden");
+document.getElementById(tab).classList.remove("hidden");
 
-function showTab(id){
+document.querySelectorAll(".tabs button").forEach(b=>{
+b.classList.remove("active");
+b.classList.add("secondary");
+});
 
-  ["kamus","terjemah","favorit","admin"].forEach(tab=>{
-    document.getElementById(tab).hidden=tab!==id;
-  });
+button.classList.add("active");
+button.classList.remove("secondary");
 
-  if(id==="favorit"){
-    tampilkanFavorit();
-  }
+if(tab==="favorit")renderFavorites();
 }
 
-/* ==================================
-   FAVORIT
-================================== */
-
-function ambilFavorit(){
-
-  try{
-    return JSON.parse(
-      localStorage.getItem(KEY_FAVORIT)||"[]"
-    );
-  }catch(e){
-    return [];
-  }
+function getFavorites(){
+try{
+return JSON.parse(localStorage.getItem("kamus_favorit")||"[]");
+}catch(e){return [];}
 }
 
-function simpanFavorit(favorit){
-
-  localStorage.setItem(
-    KEY_FAVORIT,
-    JSON.stringify(favorit)
-  );
+function saveFavorites(data){
+localStorage.setItem("kamus_favorit",JSON.stringify(data));
 }
 
-function ubahFavorit(index){
-
-  const kata=data[index];
-
-  if(!kata)return;
-
-  let favorit=ambilFavorit();
-
-  const posisi=favorit.findIndex(f=>
-    f.indonesia===kata.indonesia &&
-    f.batak===kata.batak &&
-    f.bahasa===kata.bahasa
-  );
-
-  if(posisi>=0){
-    favorit.splice(posisi,1);
-  }else{
-    favorit.push(kata);
-  }
-
-  simpanFavorit(favorit);
-
-  cariKata();
-  tampilkanFavorit();
+function toggleFavorite(id){
+let favorites=getFavorites();
+if(favorites.includes(id)){
+favorites=favorites.filter(x=>x!==id);
+}else{
+favorites.push(id);
+}
+saveFavorites(favorites);
+renderWords();
+renderFavorites();
 }
 
-function hapusFavorit(index){
+function renderWords(){
+const list=document.getElementById("wordList");
+const search=document.getElementById("search").value.toLowerCase().trim();
+const lang=document.getElementById("displayLang").value;
 
-  let favorit=ambilFavorit();
+const filtered=words.filter(word=>{
+const text=columns.slice(1).map(k=>word[k]||"").join(" ").toLowerCase();
+return text.includes(search);
+});
 
-  favorit.splice(index,1);
-
-  simpanFavorit(favorit);
-
-  tampilkanFavorit();
-  cariKata();
+if(filtered.length===0){
+list.innerHTML="<p class='muted'>Kosakata tidak ditemukan.</p>";
+return;
 }
 
-function tampilkanFavorit(){
+list.innerHTML=filtered.map(word=>{
+const favorite=getFavorites().includes(word.id);
+let translations="";
 
-  const tempat=document.getElementById("daftarFavorit");
-  const favorit=ambilFavorit();
+const langs=lang==="all"?
+["toba","simalungun","karo","mandailing"]:[lang];
 
-  if(!favorit.length){
-    tempat.textContent="Belum ada kata favorit.";
-    return;
-  }
+langs.forEach(key=>{
+translations+="<br>"+languageNames[key]+": "+escapeHTML(word[key]||"-");
+});
 
-  tempat.innerHTML=favorit.map((x,i)=>`
-
-    <div class="kata">
-      <b>${aman(x.indonesia)}</b> =
-      <b>${aman(x.batak)}</b><br>
-      <small>Bahasa ${aman(x.bahasa)}</small><br>
-
-      <button class="danger"
-        onclick="hapusFavorit(${i})">
-        Hapus
-      </button>
-    </div>
-
-  `).join("");
+return `
+<div class="word">
+<strong>${escapeHTML(word.indonesia||"-")}</strong>
+<small>${translations}</small>
+<div class="actions">
+<button class="secondary" onclick="toggleFavorite(${Number(word.id)})">
+${favorite?"★ Hapus Favorit":"☆ Tambah Favorit"}
+</button>
+</div>
+</div>`;
+}).join("");
 }
 
-/* ==================================
-   PENCARIAN KAMUS
-================================== */
+function renderFavorites(){
+const list=document.getElementById("favoriteList");
+const ids=getFavorites();
+const favorites=words.filter(w=>ids.includes(w.id));
 
-function cariKata(){
-
-  const q=normalisasi(
-    document.getElementById("cari").value
-  );
-
-  const hasil=document.getElementById("hasil");
-
-  if(!databaseSiap){
-    hasil.textContent="Database belum siap.";
-    return;
-  }
-
-  const cocok=data.map((x,i)=>({x,i})).filter(({x})=>
-    normalisasi(x.indonesia).includes(q) ||
-    normalisasi(x.batak).includes(q)
-  );
-
-  if(!cocok.length){
-    hasil.textContent="Kata tidak ditemukan.";
-    return;
-  }
-
-  const favorit=ambilFavorit();
-
-  hasil.innerHTML=cocok.map(({x,i})=>{
-
-    const ada=favorit.some(f=>
-      f.indonesia===x.indonesia &&
-      f.batak===x.batak &&
-      f.bahasa===x.bahasa
-    );
-
-    return `
-
-      <div class="kata">
-
-        <b>${aman(x.indonesia)}</b> =
-        <b>${aman(x.batak)}</b><br>
-
-        <small>Bahasa ${aman(x.bahasa)}</small><br>
-
-        <button class="secondary"
-          onclick="ubahFavorit(${i})">
-          ${ada?"★ Favorit":"☆ Simpan"}
-        </button>
-
-      </div>
-
-    `;
-
-  }).join("");
+if(favorites.length===0){
+list.innerHTML="Belum ada kosakata favorit.";
+return;
 }
 
-/* ==================================
-   TUKAR BAHASA
-================================== */
-
-function tukarBahasa(){
-
-  const asal=document.getElementById("bahasaAsal");
-  const tujuan=document.getElementById("bahasaTujuan");
-
-  const sementara=asal.value;
-
-  asal.value=tujuan.value;
-  tujuan.value=sementara;
+list.innerHTML=favorites.map(word=>`
+<div class="word">
+<strong>${escapeHTML(word.indonesia||"-")}</strong>
+<small>
+Toba: ${escapeHTML(word.toba||"-")}<br>
+Simalungun: ${escapeHTML(word.simalungun||"-")}<br>
+Karo: ${escapeHTML(word.karo||"-")}<br>
+Mandailing: ${escapeHTML(word.mandailing||"-")}
+</small>
+<button class="secondary" onclick="toggleFavorite(${Number(word.id)})">Hapus Favorit</button>
+</div>
+`).join("");
 }
 
-/* ==================================
-   PENERJEMAH
-================================== */
+function translateWord(){
+const input=document.getElementById("translateInput").value.trim().toLowerCase();
+const from=document.getElementById("from").value;
+const to=document.getElementById("to").value;
+const result=document.getElementById("translationResult");
 
-function cariTerjemahan(kata,asal,tujuan){
-
-  const k=normalisasi(kata);
-
-  if(asal==="Indonesia"){
-
-    const x=data.find(x=>
-      x.bahasa===tujuan &&
-      normalisasi(x.indonesia)===k
-    );
-
-    return x ? x.batak : null;
-  }
-
-  if(tujuan==="Indonesia"){
-
-    const x=data.find(x=>
-      x.bahasa===asal &&
-      normalisasi(x.batak)===k
-    );
-
-    return x ? x.indonesia : null;
-  }
-
-  const indonesia=data.find(x=>
-    x.bahasa===asal &&
-    normalisasi(x.batak)===k
-  );
-
-  if(!indonesia)return null;
-
-  const batakTujuan=data.find(x=>
-    x.bahasa===tujuan &&
-    normalisasi(x.indonesia)===
-    normalisasi(indonesia.indonesia)
-  );
-
-  return batakTujuan ? batakTujuan.batak : null;
+if(!input){
+result.textContent="Masukkan kata terlebih dahulu.";
+return;
 }
 
-function terjemahkan(){
-
-  const asal=document.getElementById("bahasaAsal").value;
-  const tujuan=document.getElementById("bahasaTujuan").value;
-  const teks=document.getElementById("teks").value.trim();
-  const hasil=document.getElementById("terjemahan");
-
-  if(!databaseSiap){
-    hasil.textContent="Database belum terhubung.";
-    return;
-  }
-
-  if(!teks){
-    hasil.textContent="Masukkan kata terlebih dahulu.";
-    return;
-  }
-
-  if(asal===tujuan){
-    hasil.textContent="Pilih dua bahasa berbeda.";
-    return;
-  }
-
-  hasil.textContent=teks.split(/\s+/).map(kata=>{
-
-    const m=kata.match(
-      /^([^\p{L}]*)([\p{L}]+)([^\p{L}]*)$/u
-    );
-
-    if(!m)return kata;
-
-    const depan=m[1];
-    const inti=m[2];
-    const belakang=m[3];
-
-    const terjemahan=cariTerjemahan(
-      inti,asal,tujuan
-    );
-
-    return depan+(terjemahan||inti)+belakang;
-
-  }).join(" ");
+if(from===to){
+result.textContent="Pilih dua bahasa yang berbeda.";
+return;
 }
 
-/* ==================================
-   TAMBAH KOSAKATA KE SUPABASE
-================================== */
-
-async function tambahKata(){
-
-  const pesan=document.getElementById("pesan");
-  const tombol=document.getElementById("tombolSimpan");
-
-  if(!databaseSiap){
-    pesan.textContent="Database belum terhubung.";
-    return;
-  }
-
-  if(document.getElementById("pin").value!=="1234"){
-    pesan.textContent="PIN admin salah.";
-    return;
-  }
-
-  const indonesia=document.getElementById("indonesia").value.trim();
-  const batak=document.getElementById("batak").value.trim();
-  const bahasa=document.getElementById("jenis").value;
-
-  if(!indonesia||!batak){
-    pesan.textContent="Lengkapi semua kolom.";
-    return;
-  }
-
-  const duplikat=data.some(x=>
-    normalisasi(x.indonesia)===normalisasi(indonesia) &&
-    normalisasi(x.batak)===normalisasi(batak) &&
-    normalisasi(x.bahasa)===normalisasi(bahasa)
-  );
-
-  if(duplikat){
-    pesan.textContent="Kosakata sudah tersedia.";
-    return;
-  }
-
-  tombol.disabled=true;
-
-  try{
-
-    pesan.textContent="Menyimpan ke Supabase...";
-
-    const response=await fetch(
-      SUPABASE_URL+"/rest/v1/"+NAMA_TABEL,
-      {
-        method:"POST",
-        headers:{
-          ...headersSupabase(),
-          "Prefer":"return=representation"
-        },
-        body:JSON.stringify([{
-          indonesia:indonesia,
-          batak:batak,
-          bahasa:bahasa
-        }])
-      }
-    );
-
-    if(!response.ok){
-      throw new Error(
-        "HTTP "+response.status+": "+await response.text()
-      );
-    }
-
-    pesan.textContent="Berhasil disimpan ke database Supabase.";
-
-    document.getElementById("indonesia").value="";
-    document.getElementById("batak").value="";
-    document.getElementById("pin").value="";
-
-    await muatKamus();
-
-  }catch(error){
-
-    pesan.textContent="Gagal menyimpan: "+error.message;
-
-    console.error(error);
-
-  }finally{
-
-    tombol.disabled=false;
-
-  }
-}
-
-/* ==================================
-   FITUR SUARA
-================================== */
-
-function suaraMasuk(){
-
-  const Recognition=
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if(!Recognition){
-    alert("Browser belum mendukung pengenalan suara.");
-    return;
-  }
-
-  const pengenal=new Recognition();
-
-  pengenal.lang="id-ID";
-  pengenal.interimResults=false;
-
-  pengenal.onresult=function(event){
-
-    document.getElementById("teks").value=
-      event.results[0][0].transcript;
-
-  };
-
-  pengenal.onerror=function(){
-
-    alert("Suara tidak berhasil dikenali.");
-
-  };
-
-  pengenal.start();
-}
-
-function suaraKeluar(){
-
-  const teks=document.getElementById("terjemahan").textContent;
-
-  if(!teks){
-    alert("Belum ada hasil terjemahan.");
-    return;
-  }
-
-  if(!window.speechSynthesis){
-    alert("Browser belum mendukung suara.");
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const suara=new SpeechSynthesisUtterance(teks);
-
-  suara.lang="id-ID";
-
-  window.speechSynthesis.speak(suara);
-}
-
-/* ==================================
-   EKSPOR DATABASE
-================================== */
-
-function eksporData(){
-
-  const blob=new Blob(
-    [JSON.stringify(data,null,2)],
-    {type:"application/json"}
-  );
-
-  const url=URL.createObjectURL(blob);
-
-  const link=document.createElement("a");
-
-  link.href=url;
-  link.download="kamus-4-bahasa-batak.json";
-
-  link.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-/* ==================================
-   MULAI APLIKASI
-================================== */
-
-document.addEventListener(
-  "DOMContentLoaded",
-  muatKamus
+const found=words.find(w=>
+String(w[from]||"").trim().toLowerCase()===input
 );
 
+if(!found){
+result.textContent="Kata tidak ditemukan dalam kamus.";
+return;
+}
+
+result.innerHTML=
+"<span class='muted'>"+languageNames[from]+" → "+languageNames[to]+"</span><br><strong>"+escapeHTML(found[to]||"Terjemahan belum tersedia")+"</strong>";
+}
+
+function swapLang(){
+const from=document.getElementById("from");
+const to=document.getElementById("to");
+const old=from.value;
+from.value=to.value;
+to.value=old;
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+});
+}
+
+loadWords();
 </script>
 
 </body>

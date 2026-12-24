@@ -43,8 +43,7 @@ button:disabled{opacity:.55}
 .bahasa button{min-height:44px;padding:0 2px;background:none;color:var(--tua);font-size:14px;font-weight:500;border-radius:6px}
 .bahasa button[aria-pressed=true]{background:var(--tua);color:#fff}
 .baris{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px}
-.baris p{margin:0}
-.baris select{width:auto;height:44px;padding:0 8px;font-size:14px}
+.baris select{height:44px;padding:0 8px;font-size:14px}
 .daftar{background:#fff;border-radius:12px;padding:0 18px}
 .daftar>.muted{margin:0;padding:22px 0}
 .word{position:relative;border-bottom:1px solid var(--garis)}
@@ -112,7 +111,6 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <button data-lang="mandailing" aria-pressed="false" onclick="pilihBahasa('mandailing')">Mandailing</button>
 </div>
 <div class="baris">
-<p class="muted" id="jumlahKata"></p>
 <select id="categoryFilter" aria-label="Kategori" onchange="renderWords()">
 <option value="all">Semua kategori</option><option value="draf">Draf saja</option><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option>
 </select>
@@ -667,8 +665,6 @@ const matchesText=text.includes(search)||(searti&&kunciKata(word.indonesia)===se
 const matchesCategory=category==="all"||(category==="draf"&&word.diperiksa===false)||(word.kategori||"Umum")===category;
 return matchesText&&matchesCategory;
 });
-
-if(words.length)document.getElementById("jumlahKata").textContent=filtered.length+" kata";
 
 if(filtered.length===0){
 if(words.length)list.innerHTML="<p class='muted'>Kata tidak ditemukan. Coba ejaan atau kategori lain, atau kirim lewat Usulkan.</p>";

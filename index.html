@@ -660,9 +660,11 @@ const list=document.getElementById("wordList");
 const search=document.getElementById("search").value.toLowerCase().trim();
 const category=document.getElementById("categoryFilter").value;
 
+const searti=SEARTI[search]||"";
+
 const filtered=words.filter(word=>{
 const text=columns.slice(1).map(k=>word[k]||"").join(" ").toLowerCase();
-const matchesText=text.includes(search);
+const matchesText=text.includes(search)||(searti&&kunciKata(word.indonesia)===searti);
 const matchesCategory=category==="all"||(word.kategori||"Umum")===category;
 return matchesText&&matchesCategory;
 });
@@ -746,6 +748,9 @@ function kunciKata(text){
 return (String(text||"").replace(/\([^)]*\)/g," ").toLowerCase().match(POLA_KATA)||[]).join(" ");
 }
 
+// Kata Indonesia yang searti dengan lema di kamus.
+const SEARTI={"aku":"saya","gue":"saya","gua":"saya","kau":"kamu","engkau":"kamu","anda":"kamu","dikau":"kamu","lu":"kamu","ayah":"bapak","papa":"bapak","pak":"bapak","mama":"ibu","emak":"ibu","bu":"ibu","mak":"ibu","bunda":"ibu","tak":"tidak","nggak":"tidak","enggak":"tidak","gak":"tidak","ga":"tidak","tdk":"tidak","ingin":"mau","hendak":"mau","pengen":"mau","pingin":"mau","telah":"sudah","udah":"sudah","sdh":"sudah","serta":"dan","bagi":"untuk","dgn":"dengan","yg":"yang","dr":"dari","daripada":"dari","memakan":"makan","dimakan":"makan","meminum":"minum","diminum":"minum","beli":"membeli","dibeli":"membeli","jual":"menjual","lihat":"melihat","dilihat":"melihat","tengok":"melihat","nyanyi":"bernyanyi","menyanyi":"bernyanyi","tari":"menari","nangis":"menangis","tiba":"datang","balik":"pulang","hai":"halo","hallo":"halo","terimakasih":"terima kasih","makasih":"terima kasih","trims":"terima kasih","iya":"ya","yah":"ya","indah":"cantik","bagus":"baik","gede":"besar","mungil":"kecil","dikit":"sedikit","sejuk":"dingin","manusia":"orang","kawan":"teman","sahabat":"teman","lelaki":"laki-laki","pria":"laki-laki","cowok":"laki-laki","wanita":"perempuan","cewek":"perempuan","desa":"kampung","pekan":"pasar","tubuh":"badan","rimba":"hutan","timun":"mentimun","ketimun":"mentimun","cabe":"cabai","lombok":"cabai","lembu":"sapi","kembang":"bunga","berangkat":"pergi"};
+
 // Menerjemahkan kata demi kata. Ungkapan terpanjang di kamus didahulukan.
 function terjemahkanKalimat(text,from,to){
 const kamus=new Map();
@@ -765,7 +770,8 @@ for(let n=Math.min(terpanjang,tokens.length-i);n>0;n--){
 const awal=tokens[i].index,akhir=tokens[i+n-1].index+tokens[i+n-1][0].length;
 const potongan=text.slice(awal,akhir);
 if(n>1&&/[^\p{L}\p{N}\s'\u2019-]/u.test(potongan))continue;
-arti=kamus.get(kunciKata(potongan));
+const kunci=kunciKata(potongan);
+arti=kamus.get(kunci)||(from==="indonesia"?kamus.get(SEARTI[kunci]):"");
 if(arti){jumlah=n;break;}
 }
 const n=jumlah||1;

@@ -10,202 +10,218 @@
 <link rel="apple-touch-icon" href="/kamus-4-bahasa-batak/icon.svg">
 <title>Kamus 4 Bahasa Batak</title>
 <style>
+@font-face{font-family:Judul;src:url(/kamus-4-bahasa-batak/judul.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--hijau:#176b57;--tua:#0e3d32;--merah:#b3261e;--teks:#17231f;--redup:#566860;--garis:#d3ddd8;--dasar:#eef3f0;--lembut:#e2ede8;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6f5;color:#20312c}
-header{background:#176b57;color:white;padding:25px 18px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0;font-size:13px}
-.container{max-width:850px;margin:20px auto;padding:0 14px}
-.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
-.status{font-size:13px;padding:11px;border-radius:9px;background:#edf5f1;margin-bottom:15px;overflow-wrap:anywhere}
-h2{font-size:18px;margin:0 0 15px}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #d6dfdb;border-radius:9px;font-size:15px;background:white}
-button{border:0;border-radius:9px;padding:12px 15px;background:#176b57;color:white;font-weight:bold;font-size:14px;cursor:pointer}
-button.secondary{background:#e8f1ed;color:#176b57}
-button:disabled{opacity:.5}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.result{background:#edf6f1;padding:15px;border-radius:10px;margin-top:14px;min-height:55px}
-.result strong{font-size:21px;color:#176b57}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{flex:1;min-width:85px}
-.tabs button.active{background:#123f34}
-.word{padding:13px 0;border-bottom:1px solid #edf0ee}
-.word:last-child{border:0}
-.word strong{font-size:16px}
-.word small{display:block;color:#697b74;margin-top:5px;line-height:1.7}
-.muted{color:#718078;font-size:13px}
-footer{text-align:center;padding:25px;color:#75837d;font-size:12px}
-.langrow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:end}
-.langrow select{height:48px;padding:0 6px}
-.langrow .swap{height:48px;padding:0;font-size:20px}
-@media(max-width:350px){.langrow{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:5px}.langrow select{font-size:13px;padding:0 3px}}
+body{margin:0;font-family:Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;background:var(--dasar);color:var(--teks);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.lebar{max-width:680px;margin:0 auto;padding:0 18px}
+header{background:var(--hijau);color:#fff}
+header h1{font:700 25px/1.2 Judul,Georgia,serif;margin:0;padding-top:20px}
+header p{margin:4px 0 0;padding-bottom:18px;font-size:14px;color:#dcece6}
+.tenun{height:14px;background:#17120f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 7 0l7 14zM14 14 21 0l7 14z' fill='%23c22a20'/%3E%3Cpath d='M4 14 7 8l3 6zM18 14l3-6 3 6zM11 0h6l-3 6zM0 0h3L0 6zM28 0h-3l3 6z' fill='%23fff'/%3E%3C/svg%3E") repeat-x center 0/28px 14px}
+main{padding-top:20px!important}
+h2{font:700 21px/1.25 Judul,Georgia,serif;margin:0 0 6px}
+.muted{color:var(--redup);font-size:15px;margin:0 0 8px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+input,select,button{font:inherit}
+input,select{width:100%;height:50px;padding:0 14px;border:1px solid #9fb0a8;border-radius:8px;background:#fff;color:var(--teks)}
+input::placeholder{color:#6b7b74}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+button{border:0;border-radius:8px;min-height:48px;padding:0 18px;background:var(--hijau);color:#fff;font-weight:600;cursor:pointer}
+button:active{background:var(--tua)}
+button.secondary{background:var(--lembut);color:var(--tua)}
+button.bahaya{background:#fff;color:var(--merah);border:1px solid var(--merah)}
+button:disabled{opacity:.55}
+.penuh{width:100%;margin-top:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .hidden{display:none!important}
-.notice{padding:12px;border-radius:9px;background:#edf5f1;font-size:13px;margin-top:12px}
+.status{font-size:15px;padding:12px 14px;border-radius:8px;background:var(--lembut);margin-bottom:16px;overflow-wrap:anywhere}
+.notice{padding:12px 14px;border-left:4px solid var(--hijau);background:var(--lembut);font-size:15px;margin-top:14px}
+.panel{background:#fff;border-radius:12px;padding:20px 18px}
+.panel+.panel{margin-top:16px}
+.kategori{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:3px 18px 5px;scrollbar-width:none}
+.kategori::-webkit-scrollbar{display:none}
+.kategori button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:#fff;color:var(--teks);border:1px solid var(--garis);font-size:14px;font-weight:500}
+.kategori button[aria-pressed=true]{background:var(--tua);border-color:var(--tua);color:#fff}
+.baris{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px}
+.baris p{margin:0}
+.baris select{width:auto;height:44px;padding:0 8px;font-size:14px}
+.daftar{background:#fff;border-radius:12px;padding:0 18px}
+.daftar>.muted{margin:0;padding:22px 0}
+.word{position:relative;padding:16px 0;border-bottom:1px solid var(--garis)}
+.word:last-child{border:0}
+.word h3{font:700 19px/1.3 Judul,Georgia,serif;margin:0;padding-right:50px}
+.word .jenis{margin:1px 0 0;font-size:13px;color:var(--redup)}
+.arti{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0 0}
+.arti div{min-width:0}
+.arti dt{font-size:13px;color:var(--redup)}
+.arti dd{margin:0;font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.arti.satu{grid-template-columns:1fr}
+.bintang{position:absolute;top:8px;right:-10px;width:48px;padding:0;background:none;color:#75857e}
+.bintang:active{background:none}
+.bintang svg{width:25px;height:25px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bintang[aria-pressed=true]{color:var(--merah)}
+.bintang[aria-pressed=true] svg{fill:currentColor}
+.langrow{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;align-items:end}
+.langrow select{padding:0 8px}
+.langrow label{margin-top:12px}
+.langrow .swap{height:50px;padding:0}
+.langrow .swap svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.result{margin-top:20px;padding-top:18px;border-top:1px solid var(--garis);min-height:92px;color:var(--redup)}
+.result strong{display:block;font:700 32px/1.25 Judul,Georgia,serif;color:var(--hijau);overflow-wrap:anywhere}
+footer{text-align:center;padding:26px 18px;font-size:14px;color:var(--redup)}
+footer a,footer button{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;background:none;color:var(--hijau);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+footer button:active{background:none}
+.tabs{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{display:grid;grid-template-columns:repeat(4,1fr);max-width:680px;margin:auto}
+.tabs button{min-height:64px;padding:0;border-radius:0;background:none;color:var(--redup);font-size:13px;font-weight:500}
+.tabs svg{width:24px;height:24px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current=page]{color:var(--hijau);font-weight:700;box-shadow:inset 0 3px var(--merah)}
+.tabs button:focus-visible{outline-offset:-3px}
+hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
+@media(max-width:350px){.langrow{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:5px}.langrow select{font-size:13px;padding:0 3px}header h1{font-size:22px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>📖 Kamus 4 Bahasa Batak</h1>
-<p>Indonesia • Toba • Simalungun • Karo • Mandailing</p>
+<div class="lebar">
+<h1>Kamus 4 Bahasa Batak</h1>
+<p>Toba, Simalungun, Karo, dan Mandailing</p>
+</div>
+<div class="tenun" aria-hidden="true"></div>
 </header>
 
-<main class="container">
-<div class="status" id="status">Menghubungkan database...</div>
-
-<div class="tabs">
-<button class="active" onclick="showTab('kamus',this)">Kamus</button>
-<button class="secondary" onclick="showTab('terjemah',this)">Penerjemah</button>
-<button class="secondary" onclick="showTab('favorit',this)">Favorit</button>
-<button class="secondary" onclick="showTab('usulan',this)">Usulkan</button>
-<button class="secondary" onclick="showTab('admin',this)">Admin</button>
-</div>
+<main class="lebar">
+<div class="status" id="status" role="status">Memuat kamus...</div>
 
 <section id="kamus">
-<div class="card">
-<h2>🔎 Cari Kosakata</h2>
-<input id="search" type="search" placeholder="Ketik kata yang dicari..." oninput="renderWords()">
-<label>Bahasa yang ditampilkan</label>
-<select id="displayLang" onchange="renderWords()">
-<option value="all">Semua bahasa</option>
-<option value="toba">Batak Toba</option>
-<option value="simalungun">Batak Simalungun</option>
-<option value="karo">Batak Karo</option>
-<option value="mandailing">Batak Mandailing</option>
-</select>
-<label>Filter kategori</label>
-<select id="categoryFilter" onchange="renderWords()">
-<option value="all">Semua kategori</option><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option>
+<input id="search" type="search" aria-label="Cari kosakata" placeholder="Cari kata Indonesia atau Batak" oninput="renderWords()">
+<div class="kategori" id="kategoriPilihan" role="group" aria-label="Filter kategori">
+<button aria-pressed="true" onclick="pilihKategori('all',this)">Semua</button>
+<button aria-pressed="false" onclick="pilihKategori('Keluarga',this)">Keluarga</button>
+<button aria-pressed="false" onclick="pilihKategori('Makanan dan Minuman',this)">Makanan dan Minuman</button>
+<button aria-pressed="false" onclick="pilihKategori('Anggota Tubuh',this)">Anggota Tubuh</button>
+<button aria-pressed="false" onclick="pilihKategori('Hewan',this)">Hewan</button>
+<button aria-pressed="false" onclick="pilihKategori('Alam',this)">Alam</button>
+<button aria-pressed="false" onclick="pilihKategori('Aktivitas Sehari-hari',this)">Aktivitas Sehari-hari</button>
+<button aria-pressed="false" onclick="pilihKategori('Sapaan dan Percakapan',this)">Sapaan dan Percakapan</button>
+<button aria-pressed="false" onclick="pilihKategori('Umum',this)">Umum</button>
+</div>
+<input type="hidden" id="categoryFilter" value="all">
+<div class="baris">
+<p class="muted" id="jumlahKata"></p>
+<select id="displayLang" aria-label="Bahasa yang ditampilkan" onchange="renderWords()">
+<option value="all">Semua bahasa</option><option value="toba">Batak Toba</option><option value="simalungun">Batak Simalungun</option><option value="karo">Batak Karo</option><option value="mandailing">Batak Mandailing</option>
 </select>
 </div>
-<div class="card">
-<h2>Daftar Kosakata</h2>
-<div id="wordList" class="muted">Memuat kosakata...</div>
-</div>
+<div id="wordList" class="daftar"><p class="muted">Memuat kosakata...</p></div>
 </section>
 
 <section id="terjemah" class="hidden">
-<div class="card">
-<h2>🌐 Penerjemah</h2>
+<div class="panel">
+<h2>Penerjemah</h2>
 <div class="langrow">
 <div>
 <label for="from">Dari bahasa</label>
-<select id="from">
-<option value="indonesia">Indonesia</option>
-<option value="toba">Toba</option>
-<option value="simalungun">Simalungun</option>
-<option value="karo">Karo</option>
-<option value="mandailing">Mandailing</option>
-</select>
+<select id="from"><option value="indonesia">Indonesia</option><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
 </div>
-<button class="secondary swap" onclick="swapLang()" aria-label="Tukar bahasa" title="Tukar bahasa">⇄</button>
+<button class="secondary swap" onclick="swapLang()" aria-label="Tukar bahasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
 <div>
 <label for="to">Ke bahasa</label>
-<select id="to">
-<option value="toba">Toba</option>
-<option value="indonesia">Indonesia</option>
-<option value="simalungun">Simalungun</option>
-<option value="karo">Karo</option>
-<option value="mandailing">Mandailing</option>
-</select>
+<select id="to"><option value="toba">Toba</option><option value="indonesia">Indonesia</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
 </div>
 </div>
-<label>Masukkan kata</label>
-<input id="translateInput" placeholder="Ketik kata yang ingin diterjemahkan">
-<div class="actions">
-<button onclick="translateWord()">Terjemahkan</button>
-</div>
-<div class="result" id="translationResult">Hasil terjemahan akan muncul di sini.</div>
+<label for="translateInput">Kata yang diterjemahkan</label>
+<input id="translateInput" placeholder="Contoh: terima kasih" autocomplete="off">
+<button class="penuh" onclick="translateWord()">Terjemahkan</button>
+<div class="result" id="translationResult" aria-live="polite">Hasil terjemahan akan muncul di sini.</div>
 </div>
 </section>
 
 <section id="favorit" class="hidden">
-<div class="card">
-<h2>⭐ Kosakata Favorit</h2>
-<div id="favoriteList" class="muted">Belum ada favorit.</div>
-</div>
+<h2>Kosakata favorit</h2>
+<p class="muted">Tersimpan di HP ini.</p>
+<div id="favoriteList" class="daftar"></div>
 </section>
 
 <section id="usulan" class="hidden">
-<div class="card">
-<h2>💡 Usulkan Kosakata</h2>
-<p class="muted">Bantu melestarikan bahasa Batak. Usulan akan diperiksa admin sebelum masuk ke kamus.</p>
-<label>Bahasa Indonesia *</label>
-<input id="suggestIndonesia" placeholder="Contoh: Selamat pagi">
-<label>Batak Toba</label>
+<div class="panel">
+<h2>Usulkan kosakata</h2>
+<p class="muted">Isi kata Indonesia dan minimal satu terjemahan. Admin memeriksa usulan sebelum ditampilkan.</p>
+<label for="suggestIndonesia">Bahasa Indonesia (wajib)</label>
+<input id="suggestIndonesia" placeholder="Contoh: selamat pagi">
+<label for="suggestToba">Batak Toba</label>
 <input id="suggestToba" placeholder="Terjemahan Batak Toba">
-<label>Batak Simalungun</label>
+<label for="suggestSimalungun">Batak Simalungun</label>
 <input id="suggestSimalungun" placeholder="Terjemahan Batak Simalungun">
-<label>Batak Karo</label>
+<label for="suggestKaro">Batak Karo</label>
 <input id="suggestKaro" placeholder="Terjemahan Batak Karo">
-<label>Batak Mandailing</label>
+<label for="suggestMandailing">Batak Mandailing</label>
 <input id="suggestMandailing" placeholder="Terjemahan Batak Mandailing">
-<label>Kategori</label>
+<label for="suggestKategori">Kategori</label>
 <select id="suggestKategori"><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option selected>Umum</option></select>
-<label>Catatan (opsional)</label>
-<input id="suggestCatatan" placeholder="Contoh: variasi dialek atau konteks penggunaan">
-<div class="actions"><button id="suggestButton" onclick="submitSuggestion()">Kirim Usulan</button></div>
-<div id="suggestMessage" class="notice hidden"></div>
+<label for="suggestCatatan">Catatan (opsional)</label>
+<input id="suggestCatatan" placeholder="Contoh: dialek atau cara pakai">
+<button id="suggestButton" class="penuh" onclick="submitSuggestion()">Kirim Usulan</button>
+<div id="suggestMessage" class="notice hidden" role="status"></div>
 </div>
 </section>
 
 <section id="admin" class="hidden">
-<div class="card" id="loginPanel">
-<h2>🔐 Login Admin</h2>
-<p class="muted">Masuk menggunakan email dan password akun Admin Supabase.</p>
-<label>Email Admin</label>
-<input id="adminEmail" type="email" autocomplete="username" placeholder="Email Admin">
-<label>Password</label>
-<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password Admin">
-<div class="actions">
-<button id="loginButton" onclick="adminLogin()">Login Admin</button>
-</div>
-<div id="loginMessage" class="notice hidden"></div>
+<div class="panel" id="loginPanel">
+<h2>Login admin</h2>
+<p class="muted">Halaman ini hanya untuk pengelola kamus.</p>
+<label for="adminEmail">Email admin</label>
+<input id="adminEmail" placeholder="Email admin" type="email" autocomplete="username">
+<label for="adminPassword">Password</label>
+<input id="adminPassword" placeholder="Password admin" type="password" autocomplete="current-password">
+<button id="loginButton" class="penuh" onclick="adminLogin()">Login Admin</button>
+<div id="loginMessage" class="notice hidden" role="status"></div>
 </div>
 
-<div class="card hidden" id="adminPanel">
-<h2>📝 Tambah Kosakata</h2>
-<p class="muted">Masukkan satu kosakata beserta terjemahan dalam empat bahasa Batak.</p>
-
-<label>Bahasa Indonesia</label>
-<input id="newIndonesia" placeholder="Contoh: Air">
-
-<label>Batak Toba</label>
-<input id="newToba" placeholder="Terjemahan Toba">
-
-<label>Batak Simalungun</label>
-<input id="newSimalungun" placeholder="Terjemahan Simalungun">
-
-<label>Batak Karo</label>
-<input id="newKaro" placeholder="Terjemahan Karo">
-
-<label>Batak Mandailing</label>
-<input id="newMandailing" placeholder="Terjemahan Mandailing">
-<label>Kategori</label>
+<div class="panel hidden" id="adminPanel">
+<h2>Tambah kosakata</h2>
+<p class="muted">Isi satu kata beserta terjemahannya dalam empat bahasa Batak.</p>
+<label for="newIndonesia">Bahasa Indonesia</label>
+<input id="newIndonesia" placeholder="Contoh: air">
+<label for="newToba">Batak Toba</label>
+<input id="newToba" placeholder="Terjemahan Batak Toba">
+<label for="newSimalungun">Batak Simalungun</label>
+<input id="newSimalungun" placeholder="Terjemahan Batak Simalungun">
+<label for="newKaro">Batak Karo</label>
+<input id="newKaro" placeholder="Terjemahan Batak Karo">
+<label for="newMandailing">Batak Mandailing</label>
+<input id="newMandailing" placeholder="Terjemahan Batak Mandailing">
+<label for="newKategori">Kategori</label>
 <select id="newKategori"><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option></select>
-
 <div class="actions">
 <button id="saveButton" onclick="addWord()">Simpan Kosakata</button>
 <button class="secondary" onclick="adminLogout()">Logout</button>
 </div>
-<div id="adminMessage" class="notice hidden"></div>
-<hr style="border:0;border-top:1px solid #edf0ee;margin:22px 0">
-<h2>📥 Pemeriksaan Usulan</h2>
-<p class="muted">Periksa kosakata yang dikirim pengguna. Setujui untuk memasukkannya ke kamus utama atau tolak usulan.</p>
-<div class="actions"><button class="secondary" onclick="loadSuggestions()">Muat Ulang Usulan</button></div>
-<div id="suggestionAdminList" class="muted" style="margin-top:12px">Memuat usulan...</div>
-<div id="suggestionAdminMessage" class="notice hidden"></div>
+<div id="adminMessage" class="notice hidden" role="status"></div>
+<hr>
+<h2>Pemeriksaan usulan</h2>
+<p class="muted">Setujui usulan untuk memasukkannya ke kamus, atau tolak.</p>
+<button class="secondary" onclick="loadSuggestions()">Muat Ulang Usulan</button>
+<div id="suggestionAdminList" class="muted">Memuat usulan...</div>
+<div id="suggestionAdminMessage" class="notice hidden" role="status"></div>
 </div>
 </section>
 
 </main>
 
 <footer>
-Kamus 4 Bahasa Batak<br>
-Belajar dan melestarikan bahasa daerah.<br>
-<a href="/kamus-4-bahasa-batak/privacy.html" style="display:inline-block;padding:12px;color:#176b57">Kebijakan Privasi</a>
+<a href="/kamus-4-bahasa-batak/privacy.html">Kebijakan Privasi</a>
+<button onclick="showTab('admin',this)">Admin</button>
 </footer>
+
+<nav class="tabs" aria-label="Menu utama"><div>
+<button data-tab="kamus" aria-current="page" onclick="showTab('kamus',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg>Kamus</button>
+<button data-tab="terjemah" onclick="showTab('terjemah',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Penerjemah</button>
+<button data-tab="favorit" onclick="showTab('favorit',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg>Favorit</button>
+<button data-tab="usulan" onclick="showTab('usulan',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Usulkan</button>
+</div></nav>
 
 <script>
 const SUPABASE_URL = "https://jkuiztymrvuvlmipleeq.supabase.co";
@@ -234,8 +250,7 @@ function setStatus(message,type){
 const el=document.getElementById("status");
 el.textContent=message;
 el.classList.toggle("hidden",type==="success");
-el.style.background=type==="error"?"#ffe9e9":
-type==="success"?"#e5f6e9":"#edf5f1";
+el.style.background=type==="error"?"#fbe4e2":"";
 }
 
 function showMessage(id,message){
@@ -390,19 +405,13 @@ return;
 }
 list.innerHTML=rows.map(row=>`
 <div class="word">
-<strong>${escapeHTML(row.indonesia||"-")}</strong>
-<small>
-Toba: ${escapeHTML(row.toba||"-")}<br>
-Simalungun: ${escapeHTML(row.simalungun||"-")}<br>
-Karo: ${escapeHTML(row.karo||"-")}<br>
-Mandailing: ${escapeHTML(row.mandailing||"-")}<br>
-Kategori: ${escapeHTML(row.kategori||"Umum")}<br>
-Catatan: ${escapeHTML(row.catatan||"-")}<br>
-Status: ${escapeHTML(row.status)}
-</small>
+<h3>${escapeHTML(row.indonesia||"-")}</h3>
+<p class="jenis">${escapeHTML(row.kategori||"Umum")}</p>
+<dl class="arti">${["toba","simalungun","karo","mandailing"].map(k=>`<div><dt>${languageNames[k].replace("Batak ","")}</dt><dd>${escapeHTML(row[k]||"-")}</dd></div>`).join("")}</dl>
+${row.catatan?`<p>Catatan: ${escapeHTML(row.catatan)}</p>`:""}
 <div class="actions">
 <button onclick="approveSuggestion(${Number(row.id)})">Setujui</button>
-<button style="background:#b42318" onclick="rejectSuggestion(${Number(row.id)})">Tolak</button>
+<button class="bahaya" onclick="rejectSuggestion(${Number(row.id)})">Tolak</button>
 </div>
 </div>`).join("");
 }catch(error){
@@ -565,7 +574,7 @@ button.textContent="Kirim Usulan";
 }
 
 async function loadWords(){
-setStatus("⏳ Menghubungkan database, memuat kamus...");
+setStatus("Memuat kamus...");
 try{
 const data=await api("/rest/v1/"+TABLE+
 "?select="+columns.join(",")+"&order=indonesia.asc",{
@@ -579,26 +588,42 @@ setStatus("✓ Database berhasil dimuat: "+words.length+" kosakata","success");
 renderWords();
 renderFavorites();
 }catch(error){
-setStatus("✕ Gagal memuat database: "+error.message,"error");
-document.getElementById("wordList").textContent="Database belum dapat dimuat.";
+setStatus("Kamus gagal dimuat. Periksa internet, lalu buka ulang aplikasi. ("+error.message+")","error");
+document.getElementById("wordList").innerHTML="<p class='muted'>Kosakata belum dapat ditampilkan.</p>";
 }
 }
 
-function showTab(tab,button){
+function showTab(tab){
 ["kamus","terjemah","favorit","usulan","admin"].forEach(id=>{
-document.getElementById(id).classList.add("hidden");
+document.getElementById(id).classList.toggle("hidden",id!==tab);
 });
-document.getElementById(tab).classList.remove("hidden");
-
 document.querySelectorAll(".tabs button").forEach(b=>{
-b.classList.remove("active");
-b.classList.add("secondary");
+if(b.dataset.tab===tab)b.setAttribute("aria-current","page");
+else b.removeAttribute("aria-current");
 });
-button.classList.add("active");
-button.classList.remove("secondary");
-
+if(tab==="kamus")renderWords();
 if(tab==="favorit")renderFavorites();
 if(tab==="admin")updateAdminView();
+window.scrollTo(0,0);
+}
+
+function pilihKategori(kategori,button){
+document.getElementById("categoryFilter").value=kategori;
+document.querySelectorAll("#kategoriPilihan button").forEach(b=>{
+b.setAttribute("aria-pressed",b===button);
+});
+renderWords();
+}
+
+function wordHTML(word,langs,favorite,admin){
+return `
+<article class="word">
+<h3>${escapeHTML(word.indonesia||"-")}</h3>
+<p class="jenis">${escapeHTML(word.kategori||"Umum")}</p>
+<button class="bintang" aria-pressed="${favorite}" aria-label="Favorit: ${escapeHTML(word.indonesia||"")}" onclick="toggleFavorite(${Number(word.id)})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg></button>
+<dl class="arti${langs.length===1?" satu":""}">${langs.map(key=>`<div><dt>${languageNames[key].replace("Batak ","")}</dt><dd>${escapeHTML(word[key]||"-")}</dd></div>`).join("")}</dl>
+${admin?`<div class="actions"><button class="secondary" onclick="editWord(${Number(word.id)})">Edit</button><button class="bahaya" onclick="deleteWord(${Number(word.id)})">Hapus</button></div>`:""}
+</article>`;
 }
 
 function getFavorites(){
@@ -635,31 +660,16 @@ const matchesCategory=category==="all"||(word.kategori||"Umum")===category;
 return matchesText&&matchesCategory;
 });
 
+if(words.length)document.getElementById("jumlahKata").textContent=filtered.length+" kata";
+
 if(filtered.length===0){
-list.innerHTML="<p class='muted'>Kosakata tidak ditemukan.</p>";
+if(words.length)list.innerHTML="<p class='muted'>Kata tidak ditemukan. Coba ejaan atau kategori lain, atau kirim lewat Usulkan.</p>";
 return;
 }
 
-list.innerHTML=filtered.map(word=>{
-const favorite=getFavorites().includes(word.id);
+const favorites=getFavorites();
 const langs=lang==="all"?["toba","simalungun","karo","mandailing"]:[lang];
-
-const translations=langs.map(key=>
-"<br>"+languageNames[key]+": "+escapeHTML(word[key]||"-")
-).join("");
-
-return `
-<div class="word">
-<strong>${escapeHTML(word.indonesia||"-")}</strong>
-<small>Kategori: ${escapeHTML(word.kategori||"Umum")}${translations}</small>
-<div class="actions">
-<button class="secondary" onclick="toggleFavorite(${Number(word.id)})">
-${favorite?"★ Hapus Favorit":"☆ Tambah Favorit"}
-</button>
-${adminSession?'<button onclick="editWord('+Number(word.id)+')">Edit</button><button style="background:#b42318" onclick="deleteWord('+Number(word.id)+')">Hapus</button>':''}
-</div>
-</div>`;
-}).join("");
+list.innerHTML=filtered.map(word=>wordHTML(word,langs,favorites.includes(word.id),!!adminSession)).join("");
 }
 
 function renderFavorites(){
@@ -668,23 +678,11 @@ const ids=getFavorites();
 const favorites=words.filter(w=>ids.includes(w.id));
 
 if(favorites.length===0){
-list.textContent="Belum ada favorit.";
+list.innerHTML="<p class='muted'>Belum ada favorit. Ketuk bintang di samping kata pada menu Kamus untuk menyimpannya.</p>";
 return;
 }
 
-list.innerHTML=favorites.map(word=>`
-<div class="word">
-<strong>${escapeHTML(word.indonesia||"-")}</strong>
-<small>
-Kategori: ${escapeHTML(word.kategori||"Umum")}<br>
-Toba: ${escapeHTML(word.toba||"-")}<br>
-Simalungun: ${escapeHTML(word.simalungun||"-")}<br>
-Karo: ${escapeHTML(word.karo||"-")}<br>
-Mandailing: ${escapeHTML(word.mandailing||"-")}
-</small>
-<button class="secondary" onclick="toggleFavorite(${Number(word.id)})">Hapus Favorit</button>
-</div>
-`).join("");
+list.innerHTML=favorites.map(word=>wordHTML(word,["toba","simalungun","karo","mandailing"],true,false)).join("");
 }
 
 async function editWord(id){
@@ -759,8 +757,7 @@ result.textContent="Kata tidak ditemukan dalam kamus.";
 return;
 }
 
-result.innerHTML="<span class='muted'>"+languageNames[from]+" → "+
-languageNames[to]+"</span><br><strong>"+
+result.innerHTML="<span>"+languageNames[to]+"</span><strong>"+
 escapeHTML(found[to]||"Terjemahan belum tersedia")+"</strong>";
 }
 

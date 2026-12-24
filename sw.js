@@ -1,9 +1,9 @@
-const CACHE_NAME = "kamus-batak-shell-v3";
+const CACHE_NAME = "kamus-batak-shell-v4";
 const APP_SHELL = [
   "/kamus-4-bahasa-batak/",
   "/kamus-4-bahasa-batak/index.html",
   "/kamus-4-bahasa-batak/icon.svg",
-  "/kamus-4-bahasa-batak/judul.woff2"
+  "/kamus-4-bahasa-batak/judul-jakarta.woff2"
 ];
 
 self.addEventListener("install", event => {

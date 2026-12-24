@@ -586,12 +586,16 @@ button.textContent="Kirim Usulan";
 async function loadWords(){
 setStatus("Memuat kamus...");
 try{
-const data=await api("/rest/v1/"+TABLE+
-"?select="+columns.join(",")+"&order=indonesia.asc",{
+// Database mengirim paling banyak 1000 baris sekali minta, jadi dimuat bertahap.
+const data=[];
+for(let bagian;!bagian||bagian.length===1000;){
+bagian=await api("/rest/v1/"+TABLE+
+"?select="+columns.join(",")+"&order=indonesia.asc,id.asc&limit=1000&offset="+data.length,{
 headers:{"Authorization":"Bearer "+SUPABASE_KEY}
 });
-
-if(!Array.isArray(data))throw new Error("Format data tidak sesuai.");
+if(!Array.isArray(bagian))throw new Error("Format data tidak sesuai.");
+data.push(...bagian);
+}
 
 words=data;
 setStatus("✓ Database berhasil dimuat: "+words.length+" kosakata","success");

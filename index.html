@@ -225,6 +225,7 @@ let adminSession = null;
 function setStatus(message,type){
 const el=document.getElementById("status");
 el.textContent=message;
+el.classList.toggle("hidden",type==="success");
 el.style.background=type==="error"?"#ffe9e9":
 type==="success"?"#e5f6e9":"#edf5f1";
 }

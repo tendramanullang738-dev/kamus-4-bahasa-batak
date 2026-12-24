@@ -8,21 +8,29 @@
   "start_url": "/kamus-4-bahasa-batak/",
   "scope": "/kamus-4-bahasa-batak/",
   "display": "standalone",
-  "display_override": ["standalone"],
+  "display_override": [
+    "standalone"
+  ],
   "orientation": "portrait",
   "background_color": "#f3f6f5",
   "theme_color": "#176b57",
   "icons": [
     {
-      "src": "/kamus-4-bahasa-batak/kamus-4-bahasa-batak-512.png",
+      "src": "/kamus-4-bahasa-batak/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/kamus-4-bahasa-batak/ikon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/kamus-4-bahasa-batak/icon-maskable.svg",
+      "src": "/kamus-4-bahasa-batak/ikon-maskable-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]

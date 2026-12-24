@@ -112,7 +112,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 </div>
 <div class="baris">
 <select id="categoryFilter" aria-label="Kategori" onchange="renderWords()">
-<option value="all">Semua kategori</option><option value="draf">Draf saja</option><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option>
+<option value="all">Semua kategori</option><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option>
 </select>
 </div>
 <div id="wordList" class="daftar"><p class="muted">Memuat kosakata...</p></div>
@@ -662,7 +662,7 @@ const searti=SEARTI[search]||"";
 const filtered=words.filter(word=>{
 const text=columns.slice(1,-1).map(k=>word[k]||"").join(" ").toLowerCase();
 const matchesText=text.includes(search)||(searti&&kunciKata(word.indonesia)===searti);
-const matchesCategory=category==="all"||(category==="draf"&&word.diperiksa===false)||(word.kategori||"Umum")===category;
+const matchesCategory=category==="all"||(word.kategori||"Umum")===category;
 return matchesText&&matchesCategory;
 });
 

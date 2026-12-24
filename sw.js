@@ -1,4 +1,4 @@
-const CACHE_NAME = "kamus-batak-shell-v2";
+const CACHE_NAME = "kamus-batak-shell-v3";
 const APP_SHELL = [
   "/kamus-4-bahasa-batak/",
   "/kamus-4-bahasa-batak/index.html",

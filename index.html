@@ -104,7 +104,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <main class="lebar">
 <div class="status" id="status" role="status">Memuat kamus...</div>
 
-<section id="kamus">
+<section id="kamus" class="hidden">
 <input id="search" type="search" aria-label="Cari kosakata" placeholder="Cari kata" autocomplete="off" oninput="renderWords()">
 <div class="bahasa" id="bahasaPilihan" role="group" aria-label="Bahasa yang ditampilkan">
 <button data-lang="toba" aria-pressed="true" onclick="pilihBahasa('toba')">Toba</button>
@@ -121,7 +121,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <div id="wordList" class="daftar"><p class="muted">Memuat kosakata...</p></div>
 </section>
 
-<section id="terjemah" class="hidden">
+<section id="terjemah">
 <div class="panel">
 <div class="langrow">
 <div>
@@ -136,7 +136,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 </div>
 <label for="translateInput">Tulis kata atau kalimat</label>
 <textarea id="translateInput" rows="3" maxlength="500" placeholder="Contoh: saya makan nasi" autocomplete="off" oninput="translateText()"></textarea>
-<div class="result" id="translationResult" aria-live="polite"></div>
+<div class="result" id="translationResult" aria-live="polite">Terjemahan muncul otomatis di sini.</div>
 </div>
 </section>
 
@@ -216,8 +216,8 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 </footer>
 
 <nav class="tabs" aria-label="Menu utama"><div>
-<button data-tab="kamus" aria-current="page" onclick="showTab('kamus',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg>Kamus</button>
-<button data-tab="terjemah" onclick="showTab('terjemah',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Penerjemah</button>
+<button data-tab="terjemah" aria-current="page" onclick="showTab('terjemah',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Penerjemah</button>
+<button data-tab="kamus" onclick="showTab('kamus',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg>Kamus</button>
 <button data-tab="favorit" onclick="showTab('favorit',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg>Favorit</button>
 <button data-tab="usulan" onclick="showTab('usulan',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Usulkan</button>
 </div></nav>
@@ -584,6 +584,7 @@ words=data;
 setStatus("✓ Database berhasil dimuat: "+words.length+" kosakata","success");
 renderWords();
 renderFavorites();
+translateText();
 }catch(error){
 setStatus("Kamus gagal dimuat. Periksa internet, lalu buka ulang aplikasi. ("+error.message+")","error");
 document.getElementById("wordList").innerHTML="<p class='muted'>Kosakata belum dapat ditampilkan.</p>";

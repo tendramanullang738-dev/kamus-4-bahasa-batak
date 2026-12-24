@@ -39,7 +39,7 @@ button:disabled{opacity:.55}
 .notice{padding:12px 14px;border-left:4px solid var(--hijau);background:var(--lembut);font-size:15px;margin-top:14px}
 .panel{background:#fff;border-radius:12px;padding:20px 18px}
 .panel+.panel{margin-top:16px}
-.bahasa{display:grid;grid-template-columns:3fr 4.300fr 3fr 4.300fr;margin-top:12px;background:var(--lembut);border-radius:8px;padding:3px}
+.bahasa{display:grid;grid-template-columns:3fr 4fr 3fr;margin-top:12px;background:var(--lembut);border-radius:8px;padding:3px}
 .bahasa button{min-height:44px;padding:0 2px;background:none;color:var(--tua);font-size:14px;font-weight:500;border-radius:6px}
 .bahasa button[aria-pressed=true]{background:var(--tua);color:#fff}
 .baris{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px}
@@ -56,7 +56,7 @@ button:disabled{opacity:.55}
 .usul{padding:16px 0}
 .word h3{font:700 19px/1.3 Judul,Georgia,serif;margin:0}
 .word .jenis{margin:1px 0 0;font-size:13px;color:var(--redup)}
-.arti{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:0;padding:4px 0 16px}
+.arti{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;margin:0;padding:4px 0 16px}
 .arti div{min-width:0}
 .arti dt{font-size:13px;color:var(--redup)}
 .arti dd{margin:0;font-size:17px;font-weight:500;overflow-wrap:anywhere}
@@ -104,7 +104,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <header>
 <div class="lebar">
 <h1>Kamus Batak Lengkap</h1>
-<p>Toba, Simalungun, Karo, dan Mandailing</p>
+<p>Toba, Simalungun, dan Karo</p>
 </div>
 </header>
 
@@ -117,7 +117,6 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <button data-lang="toba" aria-pressed="true" onclick="pilihBahasa('toba')">Toba</button>
 <button data-lang="simalungun" aria-pressed="false" onclick="pilihBahasa('simalungun')">Simalungun</button>
 <button data-lang="karo" aria-pressed="false" onclick="pilihBahasa('karo')">Karo</button>
-<button data-lang="mandailing" aria-pressed="false" onclick="pilihBahasa('mandailing')">Mandailing</button>
 </div>
 <div class="baris">
 <select id="categoryFilter" aria-label="Kategori" onchange="renderWords()">
@@ -141,12 +140,12 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <div class="langrow">
 <div>
 <label for="from">Dari bahasa</label>
-<select id="from" onchange="aturTombolSuara();translateText()"><option value="indonesia">Indonesia</option><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
+<select id="from" onchange="aturTombolSuara();translateText()"><option value="indonesia">Indonesia</option><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option></select>
 </div>
 <button class="secondary swap" onclick="swapLang()" aria-label="Tukar bahasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
 <div>
 <label for="to">Ke bahasa</label>
-<select id="to" onchange="translateText()"><option value="toba">Toba</option><option value="indonesia">Indonesia</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
+<select id="to" onchange="translateText()"><option value="toba">Toba</option><option value="indonesia">Indonesia</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option></select>
 </div>
 </div>
 <label for="translateInput">Tulis kata atau kalimat</label>
@@ -169,7 +168,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <label for="suggestIndonesia">Kata Indonesia</label>
 <input id="suggestIndonesia" placeholder="Contoh: payung" autocomplete="off">
 <label for="suggestLang">Bahasa Batak</label>
-<select id="suggestLang"><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
+<select id="suggestLang"><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option></select>
 <label for="suggestTerjemahan">Terjemahannya</label>
 <input id="suggestTerjemahan" autocomplete="off">
 <details class="lain">
@@ -198,7 +197,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 
 <div class="panel hidden" id="adminPanel">
 <h2>Tambah kosakata</h2>
-<p class="muted">Isi satu kata beserta terjemahannya dalam empat bahasa Batak.</p>
+<p class="muted">Isi satu kata beserta terjemahannya dalam tiga bahasa Batak.</p>
 <label for="newIndonesia">Bahasa Indonesia</label>
 <input id="newIndonesia" placeholder="Contoh: air">
 <label for="newToba">Batak Toba</label>
@@ -207,8 +206,6 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <input id="newSimalungun" placeholder="Terjemahan Batak Simalungun">
 <label for="newKaro">Batak Karo</label>
 <input id="newKaro" placeholder="Terjemahan Batak Karo">
-<label for="newMandailing">Batak Mandailing</label>
-<input id="newMandailing" placeholder="Terjemahan Batak Mandailing">
 <label for="newKategori">Kategori</label>
 <select id="newKategori"><option>Keluarga</option><option>Makanan dan Minuman</option><option>Anggota Tubuh</option><option>Hewan</option><option>Alam</option><option>Aktivitas Sehari-hari</option><option>Sapaan dan Percakapan</option><option>Umum</option></select>
 <div class="actions">
@@ -249,15 +246,14 @@ const TABLE = "kamus";
 const SESSION_KEY = "kamus_admin_session";
 
 const columns = [
-"id","indonesia","toba","simalungun","karo","mandailing","kategori","diperiksa"
+"id","indonesia","toba","simalungun","karo","kategori","diperiksa"
 ];
 
 const languageNames = {
 indonesia:"Indonesia",
 toba:"Batak Toba",
 simalungun:"Batak Simalungun",
-karo:"Batak Karo",
-mandailing:"Batak Mandailing"
+karo:"Batak Karo"
 };
 
 let words = [];
@@ -424,7 +420,7 @@ list.innerHTML=rows.map(row=>`
 <div class="word usul">
 <h3>${escapeHTML(row.indonesia||"-")}</h3>
 <p class="jenis">${escapeHTML(row.kategori||"Umum")}</p>
-<dl class="arti">${["toba","simalungun","karo","mandailing"].map(k=>`<div><dt>${languageNames[k].replace("Batak ","")}</dt><dd>${escapeHTML(row[k]||"-")}</dd></div>`).join("")}</dl>
+<dl class="arti">${["toba","simalungun","karo"].map(k=>`<div><dt>${languageNames[k].replace("Batak ","")}</dt><dd>${escapeHTML(row[k]||"-")}</dd></div>`).join("")}</dl>
 ${row.catatan?`<p>Catatan: ${escapeHTML(row.catatan)}</p>`:""}
 <div class="actions">
 <button onclick="approveSuggestion(${Number(row.id)})">Setujui</button>
@@ -510,7 +506,6 @@ indonesia:document.getElementById("newIndonesia").value.trim(),
 toba:document.getElementById("newToba").value.trim(),
 simalungun:document.getElementById("newSimalungun").value.trim(),
 karo:document.getElementById("newKaro").value.trim(),
-mandailing:document.getElementById("newMandailing").value.trim(),
 kategori:document.getElementById("newKategori").value
 };
 
@@ -537,7 +532,7 @@ headers:{
 body:JSON.stringify(data)
 });
 
-["newIndonesia","newToba","newSimalungun","newKaro","newMandailing"]
+["newIndonesia","newToba","newSimalungun","newKaro"]
 .forEach(id=>document.getElementById(id).value="");
 
 showMessage("adminMessage","✓ Kosakata berhasil disimpan ke database.");
@@ -554,7 +549,7 @@ async function submitSuggestion(){
 hideMessage("suggestMessage");
 const data={
 indonesia:document.getElementById("suggestIndonesia").value.trim(),
-toba:null,simalungun:null,karo:null,mandailing:null,
+toba:null,simalungun:null,karo:null,
 kategori:document.getElementById("suggestKategori").value,
 catatan:document.getElementById("suggestCatatan").value.trim()||null,
 status:"Menunggu"
@@ -564,7 +559,7 @@ if(!data.indonesia){
 showMessage("suggestMessage","Isi kata Indonesia terlebih dahulu.");
 return;
 }
-if(!data.toba&&!data.simalungun&&!data.karo&&!data.mandailing){
+if(!data.toba&&!data.simalungun&&!data.karo){
 showMessage("suggestMessage","Isi terjemahannya terlebih dahulu.");
 return;
 }
@@ -628,6 +623,7 @@ window.scrollTo(0,0);
 
 let bahasaKamus="toba";
 try{bahasaKamus=localStorage.getItem("kamus_bahasa")||"toba";}catch(e){}
+if(!["toba","simalungun","karo"].includes(bahasaKamus))bahasaKamus="toba";
 
 function tandaiBahasa(){
 document.querySelectorAll("#bahasaPilihan button").forEach(b=>{
@@ -647,7 +643,7 @@ return `
 <article class="word">
 <details${open?" open":""}>
 <summary><span>${escapeHTML(word.indonesia||"-")}${word.diperiksa===false?'<i class="draf">Draf</i>':""}</span><b>${escapeHTML(word[bahasaKamus]||"-")}</b></summary>
-<dl class="arti">${["toba","simalungun","karo","mandailing"].map(key=>`<div><dt>${languageNames[key].replace("Batak ","")}</dt><dd>${escapeHTML(word[key]||"-")}</dd></div>`).join("")}</dl>
+<dl class="arti">${["toba","simalungun","karo"].map(key=>`<div><dt>${languageNames[key].replace("Batak ","")}</dt><dd>${escapeHTML(word[key]||"-")}</dd></div>`).join("")}</dl>
 ${admin?`<div class="actions">${word.diperiksa===false?`<button onclick="sahkanKata(${Number(word.id)})">Sahkan</button>`:""}<button class="secondary" onclick="editWord(${Number(word.id)})">Edit</button><button class="bahaya" onclick="deleteWord(${Number(word.id)})">Hapus</button></div>`:""}
 </details>
 <button class="bintang" aria-pressed="${favorite}" aria-label="Favorit: ${escapeHTML(word.indonesia||"")}" onclick="toggleFavorite(${Number(word.id)})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/></svg></button>
@@ -732,8 +728,8 @@ list.innerHTML=favorites.map(word=>wordHTML(word,true,false,false)).join("");
 async function editWord(id){
 const word=words.find(w=>Number(w.id)===Number(id));
 if(!word)return;
-const fields=["indonesia","toba","simalungun","karo","mandailing"];
-const labels=["Indonesia","Batak Toba","Batak Simalungun","Batak Karo","Batak Mandailing"];
+const fields=["indonesia","toba","simalungun","karo"];
+const labels=["Indonesia","Batak Toba","Batak Simalungun","Batak Karo"];
 const updated={};
 for(let i=0;i<fields.length;i++){
 const value=prompt("Edit "+labels[i]+":",word[fields[i]]||"");
@@ -744,7 +740,7 @@ const kategori=prompt("Edit kategori (Keluarga, Makanan dan Minuman, Anggota Tub
 if(kategori===null)return;
 updated.kategori=kategori.trim();
 updated.diperiksa=true;
-if(!updated.indonesia||!updated.kategori||!["toba","simalungun","karo","mandailing"].some(k=>updated[k])){
+if(!updated.indonesia||!updated.kategori||!["toba","simalungun","karo"].some(k=>updated[k])){
 alert("Isi kata Indonesia, kategori, dan minimal satu terjemahan. Data belum diubah.");
 return;
 }

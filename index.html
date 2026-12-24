@@ -70,6 +70,10 @@ button:disabled{opacity:.55}
 .langrow label{margin-top:12px}
 .langrow .swap{height:50px;padding:0}
 .langrow .swap svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.suara{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}
+.suara svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.suara[aria-pressed=true]{background:var(--merah);color:#fff}
+.pesan-suara{margin:10px 0 0;font-size:14px;color:var(--merah)}
 .result{margin-top:18px;padding-top:16px;border-top:1px solid var(--garis);min-height:120px;color:var(--redup)}
 .result p{margin:10px 0 0;font-size:14px}
 .result u{color:var(--redup);text-decoration:underline dotted;text-underline-offset:5px;text-decoration-thickness:2px}
@@ -123,7 +127,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <div class="langrow">
 <div>
 <label for="from">Dari bahasa</label>
-<select id="from" onchange="translateText()"><option value="indonesia">Indonesia</option><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
+<select id="from" onchange="aturTombolSuara();translateText()"><option value="indonesia">Indonesia</option><option value="toba">Toba</option><option value="simalungun">Simalungun</option><option value="karo">Karo</option><option value="mandailing">Mandailing</option></select>
 </div>
 <button class="secondary swap" onclick="swapLang()" aria-label="Tukar bahasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
 <div>
@@ -133,6 +137,8 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 </div>
 <label for="translateInput">Tulis kata atau kalimat</label>
 <textarea id="translateInput" rows="3" maxlength="500" placeholder="Contoh: saya makan nasi" autocomplete="off" oninput="translateText()"></textarea>
+<button id="tombolSuara" class="secondary suara hidden" type="button" aria-pressed="false" onclick="toggleSuara()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a2.750 2.750 0 0 1 2.750 2.750v5a2.750 2.750 0 0 1-5.500 0v-5A2.750 2.750 0 0 1 12 3.500zM6 11v.5a6 6 0 0 0 12 0V11M12 17.500v3.500"/></svg><span>Bicara</span></button>
+<p id="pesanSuara" class="pesan-suara hidden" role="status"></p>
 <div class="result" id="translationResult" aria-live="polite">Terjemahan muncul otomatis di sini.</div>
 </div>
 </section>
@@ -599,6 +605,7 @@ else b.removeAttribute("aria-current");
 if(tab==="kamus")renderWords();
 if(tab==="favorit")renderFavorites();
 if(tab==="terjemah")translateText();
+else hentikanSuara();
 if(tab==="admin")updateAdminView();
 window.scrollTo(0,0);
 }
@@ -833,6 +840,72 @@ hasil.map(x=>x.kenal?escapeHTML(x.teks):"<u>"+escapeHTML(x.teks)+"</u>").join(""
 (banyak?"<p>Diterjemahkan kata demi kata, jadi susunannya bisa berbeda dari kalimat asli penutur.</p>":"");
 }
 
+// Suara ke teks memakai pengenal suara bawaan browser. Bahasa Batak belum didukung browser.
+const PengenalSuara=window.SpeechRecognition||window.webkitSpeechRecognition;
+let pengenal=null;
+
+function aturTombolSuara(){
+const tampil=!!PengenalSuara&&document.getElementById("from").value==="indonesia";
+document.getElementById("tombolSuara").classList.toggle("hidden",!tampil);
+if(!tampil)hentikanSuara();
+pesanSuara("");
+}
+
+function pesanSuara(pesan){
+const el=document.getElementById("pesanSuara");
+el.textContent=pesan;
+el.classList.toggle("hidden",!pesan);
+}
+
+function tandaiMendengar(aktif){
+const tombol=document.getElementById("tombolSuara");
+tombol.setAttribute("aria-pressed",aktif);
+tombol.querySelector("span").textContent=aktif?"Berhenti mendengarkan":"Bicara";
+}
+
+function hentikanSuara(){
+if(pengenal)pengenal.stop();
+}
+
+function toggleSuara(){
+if(pengenal){hentikanSuara();return;}
+const input=document.getElementById("translateInput");
+const awal=input.value.trim();
+const sesi=new PengenalSuara();
+sesi.lang="id-ID";
+sesi.interimResults=true;
+sesi.continuous=false;
+sesi.maxAlternatives=1;
+sesi.onresult=event=>{
+const ucapan=Array.from(event.results).map(r=>r[0].transcript).join(" ").replace(/\s+/g," ").trim();
+input.value=((awal?awal+" ":"")+ucapan).slice(0,500);
+translateText();
+};
+sesi.onerror=event=>{
+const pesan={
+"not-allowed":"Mikrofon belum diizinkan. Izinkan mikrofon untuk situs ini di pengaturan Chrome.",
+"service-not-allowed":"Pengenal suara tidak tersedia di HP ini.",
+"audio-capture":"Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.",
+"no-speech":"Suara tidak terdengar. Ketuk Bicara, lalu coba lagi.",
+"network":"Pengenal suara memerlukan internet.",
+"language-not-supported":"HP ini belum mendukung suara Bahasa Indonesia."
+}[event.error];
+if(event.error!=="aborted")pesanSuara(pesan||"Suara gagal diproses. Coba lagi.");
+};
+sesi.onend=()=>{
+pengenal=null;
+tandaiMendengar(false);
+};
+pesanSuara("");
+try{
+sesi.start();
+pengenal=sesi;
+tandaiMendengar(true);
+}catch(error){
+pesanSuara("Suara gagal dimulai. Coba lagi.");
+}
+}
+
 function swapLang(){
 const from=document.getElementById("from");
 const to=document.getElementById("to");
@@ -843,6 +916,7 @@ input.value=terjemahkanKalimat(input.value.trim(),from.value,to.value).map(x=>x.
 const old=from.value;
 from.value=to.value;
 to.value=old;
+aturTombolSuara();
 translateText();
 }
 
@@ -857,6 +931,7 @@ return {
 
 async function initialize(){
 tandaiBahasa();
+aturTombolSuara();
 adminSession=readSession();
 
 if(adminSession&&adminSession.user_id!==ADMIN_UID){

@@ -129,7 +129,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:26px 0}
 <section id="marga" class="hidden">
 <input id="cariMarga" type="search" aria-label="Cari marga" placeholder="Cari marga" autocomplete="off" oninput="renderMarga()">
 <div class="baris">
-<select id="sukuFilter" aria-label="Suku" onchange="renderMarga()"><option value="">Semua suku</option><option>Toba</option><option>Karo</option><option>Simalungun</option></select>
+<select id="sukuFilter" aria-label="Suku" onchange="renderMarga()"><option>Toba</option><option>Karo</option><option>Simalungun</option></select>
 </div>
 <p class="muted">Satu marga bisa ada di beberapa suku. Daftar ini belum memuat semua marga, dan ejaannya bisa berbeda.</p>
 <div id="margaList"></div>
@@ -705,7 +705,7 @@ function renderMarga(){
 const bersih=t=>t.toLowerCase().replace(/[^a-z]/g,"");
 const cari=bersih(document.getElementById("cariMarga").value);
 const suku=document.getElementById("sukuFilter").value;
-const html=MARGA.filter(([nama])=>!suku||nama===suku).map(([nama,kelompok])=>{
+const html=MARGA.filter(([nama])=>cari||nama===suku).map(([nama,kelompok])=>{
 const isi=kelompok.map(([induk,daftar])=>{
 const cocok=daftar.split("|").filter(m=>bersih(m).includes(cari)||(induk&&bersih(induk+m).includes(cari)));
 if(!cocok.length)return "";
